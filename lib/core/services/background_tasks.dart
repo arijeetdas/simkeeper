@@ -38,7 +38,7 @@ void backgroundDispatcher() {
 
 /// Registers the periodic refresh. iOS isn't registered: background fetch
 /// there is opportunistic, so iOS relies on schedules made while the app is
-/// open (documented in the README).
+/// open (documented in docs/LIMITATIONS.md).
 Future<void> registerBackgroundTasks() async {
   if (!Platform.isAndroid) return;
   await Workmanager().initialize(backgroundDispatcher);

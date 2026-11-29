@@ -1,155 +1,178 @@
-# SIMKeeper — Personal Telecom Management
+<div align="center">
 
-Offline-first **Android and iOS** app for managing the SIM cards, broadband and other telecom
-connections of you, your family and anyone else you look after. It tracks who owns each
-connection, who pays for it, which device it's in, when recharges expire or bills fall due, and
-what it all costs. Everything stays on the phone: no account, no server, no analytics.
+<img src="docs/images/app_icon_rounded.png" alt="SIMKeeper app icon" width="128" height="128" />
 
-* **Onboarding:** a one-time introduction on first launch that ends with *About you*, which creates you as the app's owner ("Self").
-* **People:** you plus family and friends. Self is unique and can't be removed; Father, Mother and Spouse can each be used once, and custom relationships that mean one of those ("Dad", "Wife"…) are refused.
-* **Devices:** Android phones, iPhones, tablets, routers and hotspots with original artwork. SIM slots follow the **Dual SIM standby** rule: a device's slot count is how many SIMs it uses at once, in any mix of physical SIMs and eSIMs. Full devices and taken slots can't be chosen.
-* **Connections:** mobile SIMs (physical/eSIM; voice + data, voice only, data only, IoT), broadband, fixed wireless, data and other services. One **Important** number per person (banking, ID, OTP). One filter-and-sort sheet, search and grouping.
-* **Operators:** about 110 bundled providers, custom providers, and your own logo image for any of them.
-* **Money:** prepaid recharges entered by **recharge date or expiry date** (the other is worked out), plan type (voice + data, voice & SMS only, data only, top-up), optional exact expiry time and **auto-renew** (the same plan is recorded again when it runs out). Broadband bills with partial payments, refunds and waivers. Recorded spending is kept apart from estimates, with per-currency totals.
-* **Reminders:** local notifications 7/3/1/0 days before expiry, bill due dates and renewals, plus custom reminders.
-* **SMS import:** share or paste a recharge SMS, review the parsed fields and save. The inbox is never read.
-* **Timeline, documents, backup:** full history per connection, a local document vault, and JSON backup/restore with optional AES-256-GCM encryption.
-* **Look:** Liquid Glass navigation, buttons and sheets, with a full Material 3 mode (*Settings → Reduce transparency*) that uses a Material 3 Expressive floating navigation bar.
+# SIMKeeper
 
-Docs: [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [Feature checklist](docs/CHECKLIST.md) · [Known limitations](docs/LIMITATIONS.md) · [Test results](docs/TEST_RESULTS.md)
+### Every SIM, broadband line and recharge for your whole family, in one private app. 📱✨
 
-## Requirements
+Know who owns each number, which phone it's in, when it runs out and what it all costs.
+**No account. No internet. No tracking.** Everything stays on your phone.
 
-| Tool | Version used |
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Farijeetdas%2Fsimkeeper%2Fmain%2Fpubspec.yaml&query=%24.version&label=version&color=3D5AFE&logo=flutter&logoColor=white)](pubspec.yaml)
+[![Build](https://github.com/arijeetdas/simkeeper/actions/workflows/build.yml/badge.svg)](https://github.com/arijeetdas/simkeeper/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/arijeetdas/simkeeper?include_prereleases&label=release&color=3D5AFE)](https://github.com/arijeetdas/simkeeper/releases)
+[![Downloads](https://img.shields.io/github/downloads/arijeetdas/simkeeper/total?color=00BFA5)](https://github.com/arijeetdas/simkeeper/releases)
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#-download)
+[![iOS](https://img.shields.io/badge/iOS-15%2B-000000?logo=apple&logoColor=white)](#-download)
+
+![Offline first](https://img.shields.io/badge/offline-first-00BFA5)
+![No internet permission](https://img.shields.io/badge/internet%20permission-none-success)
+![No tracking](https://img.shields.io/badge/tracking-none-success)
+![Liquid Glass](https://img.shields.io/badge/UI-Liquid%20Glass%20%2B%20Material%203-8E63F5)
+
+[**📥 Download**](#-download) · [**✨ Features**](#-features) · [**🔒 Privacy**](#-privacy-first) · [**🛠️ Build it**](#%EF%B8%8F-getting-started) · [**📚 Docs**](#-documentation) · [**📝 Changelog**](CHANGELOG.md)
+
+</div>
+
+---
+
+## 💡 Why SIMKeeper?
+
+A family can easily juggle a dozen numbers: your own SIMs, your parents' phones, a data SIM in the hotspot, the home fibre line. Recharges expire on different days, someone else pays for half of them, and the "which SIM is in which phone?" question never ends.
+
+**SIMKeeper keeps all of it in one place.** It reminds you before anything runs out and shows exactly what you spend, all without sending a single byte anywhere.
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 👨‍👩‍👧 People and devices
+- 👤 **You first:** a friendly onboarding sets you up as the owner.
+- 👪 Family and friends, each with their numbers, spending and renewals.
+- 🧭 Smart relationships: one *Father*, one *Mother*, one *Spouse*, and "Dad" can't sneak in twice.
+- 📱 Android phones, iPhones, tablets, routers and hotspots, with their own artwork.
+- 🔀 **Dual SIM aware:** any mix of physical SIMs and eSIMs. Full phones and taken slots can't be picked.
+
+</td>
+<td width="50%" valign="top">
+
+### 📶 Connections
+- 📲 Mobile SIMs: physical or eSIM; voice + data, **voice only**, data only, IoT.
+- 🏠 Broadband, fixed wireless, data SIMs and more.
+- ⭐ Favourites and one **Important** number per person (banking, ID, OTP).
+- 🏷️ ~110 built-in operators, your own providers, and **your own logo** for any of them.
+- 🔍 One beautiful filter-and-sort sheet, search and grouping.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 💸 Recharges, bills and money
+- ⚡ Add a recharge by its **recharge date or expiry date**: the other is worked out for you.
+- 🔁 **Auto-renew:** the same plan is recorded again when it runs out.
+- ⏰ Exact expiry time (like 23:59) when your operator gives one.
+- 🧾 Broadband and postpaid bills with partial payments, refunds and waivers.
+- 📊 Expenses with trends, breakdowns and upcoming costs, per currency.
+
+</td>
+<td valign="top">
+
+### 🔔 Never miss a renewal
+- ⏳ Reminders 7, 3 and 1 days before, and on the day.
+- 📅 Bill due dates, plan renewals and your own custom reminders.
+- 💬 **SMS import:** share or paste a recharge SMS and SIMKeeper reads the amount, validity and date.
+- 🗂️ A document vault for receipts and bills.
+- 💾 Encrypted backups you control.
+
+</td>
+</tr>
+</table>
+
+### 🎨 Designed to feel at home
+- 🫧 **Liquid Glass** navigation, buttons and sheets.
+- 🟣 **Material 3 Expressive** mode with a floating navigation bar (*Settings → Reduce transparency*).
+- 🌗 Light and dark themes, Android wallpaper colours, and a themed app icon on Android 13+.
+- ♿ Large-text friendly layouts and screen-reader labels.
+
+## 🔒 Privacy first
+
+| | |
 |---|---|
-| Flutter | 3.50.1 stable (Dart 3.14.0) |
-| Android | compileSdk 37, targetSdk = Flutter default, **minSdk 24 (Android 7.0)**; AGP 9.3.1, Gradle 9.5, JDK 17 |
-| iOS | **iOS 15.0+** (required by `liquid_glass_widgets`), Xcode with Swift Package Manager (no CocoaPods) |
+| 🌐 **No internet permission** | The Android app can't go online at all. |
+| 🙅 **No account, no ads, no analytics** | Nobody is watching. |
+| 💬 **No SMS permission** | Messages are only read when *you* share or paste them. |
+| 💾 **Your backups, your files** | Saved where you choose, optionally AES-256 encrypted. |
+| ☁️ **No cloud sync** | Android cloud backup is off. Your data never leaves the device. |
 
-## Setup
+## 📥 Download
+
+Grab the latest build from **[Releases](https://github.com/arijeetdas/simkeeper/releases)**.
+
+| ℹ️ App info | |
+|---|---|
+| 🏷️ **Version** | **1.0.0** |
+| 🔢 **Build number** | **1** |
+| 📦 **Package ID** | `com.arijeet.simkeeper` |
+| 🤖 **Android** | 7.0 (API 24) or newer |
+| 🍎 **iOS** | 15.0 or newer |
+
+<sub>The version and build come from `version: 1.0.0+1` in [`pubspec.yaml`](pubspec.yaml) (`<version>+<build>`). The version badge at the top always shows the current value.</sub>
+
+| File | Pick it if… |
+|---|---|
+| `SIMKeeper-v<version>-arm64-v8a.apk` | ✅ **Most people:** any modern Android phone |
+| `SIMKeeper-v<version>-Universal.apk` | 🤷 You're not sure which one to pick |
+| `SIMKeeper-v<version>-armeabi-v7a.apk` | 🕰️ Older 32-bit phones |
+| `SIMKeeper-v<version>-x86_64.apk` | 🧪 Emulators |
+| `SIMKeeper-v<version>-iOS.ipa` | 🍎 iPhone; unsigned, so sign it before installing ([how](docs/RELEASING.md#-ios)) |
+
+> 📌 Android 7.0 or newer. On first install, allow installing from your browser or file manager when Android asks.
+
+## 🛠️ Getting started
+
+<details>
+<summary><b>Requirements</b></summary>
+
+| Tool | Version |
+|---|---|
+| Flutter | 3.50.1 stable (Dart 3.14) |
+| Android | compileSdk 37, **minSdk 24 (Android 7.0)**, JDK 17 |
+| iOS | **iOS 15.0+**, Xcode with Swift Package Manager |
+
+</details>
 
 ```bash
+git clone https://github.com/arijeetdas/simkeeper.git
+cd simkeeper
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs   # regenerates app_database.g.dart (committed)
-flutter run                                                 # on an Android device or iOS simulator/device
+flutter run            # on an Android phone or the iOS simulator
 ```
 
-Regenerate artwork (optional): `python tool/generate_assets.py`, then
-`dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
-The adaptive icon layers are already sized for the launcher safe zone, so `pubspec.yaml` sets
-`adaptive_icon_foreground_inset: 0`.
-
-## Tests
+🧪 **Tests:**
 
 ```bash
-flutter test                                   # 144 unit + database + widget tests (host machine)
-dart analyze lib test integration_test test_driver
-flutter drive --driver=test_driver/integration_test.dart \
-  --target=integration_test/app_test.dart --profile -d <device-id>   # end-to-end on a phone
+flutter test                                          # unit, database and widget tests
+dart analyze lib test integration_test test_driver   # static analysis
 ```
 
-See [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) for what each suite covers.
+🎨 **Artwork:** `python tool/generate_assets.py`, then `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
 
-## Building
+📦 **Builds, signing and releases:** see **[docs/RELEASING.md](docs/RELEASING.md)**. The GitHub workflows build signed APKs, an app bundle and an iOS IPA, and write release notes from the [changelog](CHANGELOG.md).
 
-### Automated builds (GitHub Actions)
+## 🧱 Built with
 
-[`.github/workflows/build.yml`](.github/workflows/build.yml) analyses and tests the project, then builds:
+<p>
+  <img src="https://img.shields.io/badge/Riverpod-3-0F7FFF" alt="Riverpod" />
+  <img src="https://img.shields.io/badge/go__router-18-02569B" alt="go_router" />
+  <img src="https://img.shields.io/badge/Drift-SQLite-4479A1?logo=sqlite&logoColor=white" alt="Drift" />
+  <img src="https://img.shields.io/badge/liquid__glass__widgets-1.22-8E63F5" alt="liquid_glass_widgets" />
+  <img src="https://img.shields.io/badge/Material%203-Expressive-757575?logo=materialdesign&logoColor=white" alt="Material 3" />
+  <img src="https://img.shields.io/badge/libphonenumber-offline-00BFA5" alt="phone numbers" />
+</p>
 
-| File | What it is |
-|---|---|
-| `SIMKeeper-v<version>-Universal.apk` | signed APK for every CPU type |
-| `SIMKeeper-v<version>-arm64-v8a.apk` | signed APK for 64-bit ARM phones, which is nearly every current phone (smaller download) |
-| `SIMKeeper-v<version>-armeabi-v7a.apk` | signed APK for older 32-bit phones |
-| `SIMKeeper-v<version>-x86_64.apk` | signed APK for emulators and x86 devices |
-| `SIMKeeper-v<version>-PlayStore.aab` | signed app bundle for Google Play |
-| `SIMKeeper-v<version>-iOS.ipa` | **unsigned** iOS app; must be signed before installing |
-| `SHA256SUMS-android.txt`, `SHA256SUMS-ios.txt` | checksums |
-
-`<version>` comes from `version:` in `pubspec.yaml` (the part before `+`).
-
-* **Run it:** GitHub → *Actions* → *Build* → *Run workflow*. It only runs when started by hand. The files are attached to the run as two artifacts (Android and iOS); download them and add them to the release.
-
-### Releases (GitHub Actions)
-
-[`.github/workflows/release.yml`](.github/workflows/release.yml) writes the release notes. It only runs when started by hand (*Actions → Release → Run workflow*) and doesn't build or attach files.
-
-1. Bump `version:` in `pubspec.yaml` and add a `## [x.y.z] - YYYY-MM-DD` section at the top of [`CHANGELOG.md`](CHANGELOG.md). Commit and push.
-2. Run **Release**. For version `x.y.z` it creates tag `vx.y.z` on the latest commit and the release **SIMKeeper vx.y.z** with:
-   * the `CHANGELOG.md` section for that version,
-   * the commits since the previous version,
-   * GitHub's generated notes (merged pull requests, new contributors, full-changelog link).
-3. Run **Build** and upload its files to the release (*Edit release → attach binaries*).
-
-Running **Release** again for a version that already has a release (same tag) **updates** it instead of creating another: the `CHANGELOG.md` section is refreshed, only the commits added since the last run are appended under a dated *Update* heading, and the tag moves to the latest commit. Files you uploaded stay attached. Options when starting it: *draft* (new releases only) and *pre-release*.
-
-The **Build** workflow's Android job **requires the signing secrets below**. Without them it stops with an error instead of producing debug-signed APKs, and it checks that every APK is signed with your release key.
-
-### Release signing (Android)
-
-Do steps 1–2 once and keep the keystore and passwords safe: Android only accepts updates signed with the **same key**. If the key is lost, users must uninstall the old version to install a new one.
-
-1. **Create a keystore** (needs a JDK; `keytool` ships with it):
-   ```bash
-   keytool -genkeypair -v -keystore simkeeper-release.jks -storetype JKS \
-     -keyalg RSA -keysize 4096 -validity 10000 -alias simkeeper
-   ```
-   It asks for a keystore password, your name/organisation and a key password. Store the `.jks` file and both passwords somewhere safe, outside the repository (a password manager is ideal).
-
-2. **For local builds**, create `android/key.properties` (already in `.gitignore`):
-   ```properties
-   storeFile=/absolute/path/to/simkeeper-release.jks
-   storePassword=<keystore password>
-   keyAlias=simkeeper
-   keyPassword=<key password>
-   ```
-   On Windows use forward slashes, e.g. `storeFile=C:/keys/simkeeper-release.jks`. Without this file, local release builds fall back to the **debug key**: fine for testing, never for publishing.
-
-3. **For GitHub Actions**, base64-encode the keystore:
-   ```bash
-   base64 -w 0 simkeeper-release.jks > keystore.b64          # Linux
-   base64 -i simkeeper-release.jks -o keystore.b64           # macOS
-   [Convert]::ToBase64String([IO.File]::ReadAllBytes("simkeeper-release.jks")) | Out-File -Encoding ascii keystore.b64   # Windows PowerShell
-   ```
-   Then in the repository go to *Settings → Secrets and variables → Actions → New repository secret* and add:
-
-   | Secret | Value |
-   |---|---|
-   | `ANDROID_KEYSTORE_BASE64` | the contents of `keystore.b64` |
-   | `ANDROID_KEYSTORE_PASSWORD` | keystore password |
-   | `ANDROID_KEY_ALIAS` | `simkeeper` (or the alias you chose) |
-   | `ANDROID_KEY_PASSWORD` | key password |
-
-   Delete `keystore.b64` afterwards. The workflow writes the keystore and `key.properties` only for the build and removes them when it finishes.
-
-4. **Check a signed APK** (optional): `apksigner verify --print-certs SIMKeeper-v1.0.0-arm64-v8a.apk` (in the Android SDK `build-tools`) shows your certificate, not `CN=Android Debug`.
-
-5. **Google Play** (optional): upload the `.aab`. With *Play App Signing*, Google re-signs downloads and your keystore becomes the *upload key*.
-
-### Local builds
-
-```bash
-flutter build apk --release --split-per-abi   # per-ABI APKs
-flutter build apk --release                   # universal APK
-flutter build appbundle --release             # AAB for Google Play
-```
-Outputs: `build/app/outputs/flutter-apk/` and `build/app/outputs/bundle/release/`.
-
-### iOS
-
-The workflow's IPA is built with `flutter build ios --no-codesign` and is **not signed**. iPhones only install signed apps, so to use it you can either:
-
-* **Build signed on a Mac:** open `ios/Runner.xcworkspace` in Xcode, choose your team under *Signing & Capabilities* (bundle ID `com.arijeet.simkeeper`), then run `flutter build ipa --release` or use *Product → Archive*; or
-* **Re-sign the unsigned IPA** with a signing tool and your Apple certificate and provisioning profile (for example AltStore/Sideloadly for personal devices, or `codesign` in a Mac build pipeline).
-
-An optional Share Extension target would let users share SMS from Messages (see LIMITATIONS).
-
-## Project layout
+<details>
+<summary><b>🗺️ Project layout</b></summary>
 
 ```
 lib/app        router, shell (glass tab bar / Material 3 floating bar), theme
 lib/core       database, notifications, background tasks, file storage, utilities, shared widgets
-               (glass_ui adaptive components, form_kit, pickers, charts, visuals)
 lib/features   onboarding, dashboard, connections, owners, devices, providers, countries,
                recharge, payments, analytics, reminders, sms_import, activity, attachments,
                backup, settings
@@ -158,13 +181,28 @@ test/          unit/, database/, widget/, helpers/
 integration_test/, test_driver/
 tool/generate_assets.py
 .github/workflows/   build.yml, release.yml
-CHANGELOG.md
-docs/
 ```
 
-## Privacy
+</details>
 
-No INTERNET permission in the Android release manifest (WorkManager only adds network-*state*,
-wake-lock and foreground-service permissions), Android cloud backup disabled, no SMS permissions,
-no analytics or ads. Backups are files the user saves or shares themselves. Details are in the
-in-app *Settings → Privacy* page and in [LIMITATIONS.md](docs/LIMITATIONS.md).
+## 📚 Documentation
+
+| | |
+|---|---|
+| 🏗️ [Architecture](docs/ARCHITECTURE.md) | How the app is put together, and why |
+| 🗄️ [Database](docs/DATABASE.md) | Every table, rule and migration |
+| ✅ [Feature checklist](docs/CHECKLIST.md) | What's built and how it's tested |
+| ⚠️ [Known limitations](docs/LIMITATIONS.md) | Platform limits and trade-offs |
+| 🧪 [Test results](docs/TEST_RESULTS.md) | What was run and where |
+| 📦 [Building and releasing](docs/RELEASING.md) | CI builds, APK signing, releases |
+| 📝 [Changelog](CHANGELOG.md) | What's new in each version |
+
+---
+
+<div align="center">
+
+Made with 💙 and Flutter · Your numbers, your phone, your business. 🔐
+
+⭐ **If SIMKeeper helps you, star the repo!** ⭐
+
+</div>

@@ -14,7 +14,7 @@
 # release made by the Release workflow (release.yml).
 #
 # Android signing needs four repository secrets (Settings → Secrets and
-# variables → Actions); see README → "Release signing":
+# variables → Actions); see docs/RELEASING.md → "Release signing":
 #   ANDROID_KEYSTORE_BASE64   the .jks file, base64-encoded
 #   ANDROID_KEYSTORE_PASSWORD
 #   ANDROID_KEY_ALIAS
@@ -98,7 +98,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "::error::Android signing secrets are missing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see README → Release signing)."
+            echo "::error::Android signing secrets are missing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see docs/RELEASING.md → Release signing)."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks

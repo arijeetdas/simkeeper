@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 /// small native channel in `MainActivity.kt`.
 ///
 /// iOS: receiving shared text needs a Share Extension target, which must be
-/// created and signed in Xcode (see README). Until then iOS users paste the
+/// created and signed in Xcode (see docs/LIMITATIONS.md). Until then iOS users paste the
 /// SMS text into the import screen; the app never reads the SMS inbox on
 /// either platform.
 class ShareIntentService {

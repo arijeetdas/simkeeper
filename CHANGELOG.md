@@ -1,31 +1,52 @@
-# Changelog
+# 📝 Changelog
 
-All notable changes to SIMKeeper. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
-[Semantic Versioning](https://semver.org/). The **Release** workflow copies the
-section for the version in `pubspec.yaml` into the GitHub release notes, so
-write each entry for people using the app.
+All the good stuff that lands in SIMKeeper, version by version. 🚀
 
-<!-- Add the next version above this line as: ## [x.y.z] - YYYY-MM-DD -->
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
+[Semantic Versioning](https://semver.org/). The **Release** workflow copies the section for the
+version in `pubspec.yaml` straight into the GitHub release notes, so write each entry for the
+people using the app.
+
+<!--
+  Add the next version above the newest one, keeping this heading format
+  (the Release workflow looks for it):
+
+  ## [x.y.z] - YYYY-MM-DD
+
+  Handy section titles: ✨ New · 🎨 Improved · 🐛 Fixed · 🔒 Privacy & security · ⚠️ Heads-up
+-->
 
 ## [1.0.0] - 2026-11-29
 
-First release.
+### 🎉 Hello, SIMKeeper!
 
-### Added
-- **Onboarding** on first launch: a short tour of the main features, ending with *About you*, which adds you as the owner of the app's connections.
-- **People:** you plus family and friends, with photos, contact numbers and colours. You can't be removed; Father, Mother and Spouse can each be added once, and custom relationships that mean one of those are refused.
-- **Devices:** phones, tablets, routers and hotspots with Android and iPhone artwork. SIM slots follow Dual SIM standby: a device's slots take any mix of physical SIMs and eSIMs, and full devices or taken slots can't be chosen.
-- **Connections:** mobile SIMs (physical or eSIM; voice + data, voice only, data only, IoT), broadband, fixed wireless, data and other services, with one filter-and-sort sheet, search and grouping.
-- **Important number:** a highlighted *Important* pill, one per person (for banking, ID and OTP services).
-- **Operators:** about 110 bundled providers, your own providers, and your own logo image for any of them.
-- **Recharges:** enter by recharge date or by expiry date (the other is worked out), plan type, optional exact expiry time, and **auto-renew** that records the next period of the same plan when the current one ends.
-- **Bills and payments** for broadband and postpaid lines, with partial payments, refunds and waivers.
-- **Reminders** before recharges expire, bills fall due and plans renew, plus custom reminders.
-- **Expenses:** totals per currency, trends, breakdowns and upcoming costs; the chosen period is remembered.
-- **SMS import:** share or paste a recharge SMS and review the details before saving. The inbox is never read.
-- **Backup and restore** to a file, optionally encrypted with a password; a document vault for receipts and bills.
-- **Design:** Liquid Glass navigation, buttons and sheets, or Material 3 with an Expressive floating navigation bar when *Reduce transparency* is on.
+The very first release is here! Every SIM, broadband line and recharge for your whole family, in one beautiful app that **never leaves your phone**. 📱💙
 
-### Privacy
-- Everything stays on the phone: no account, no internet permission, no analytics and no SMS permissions.
+### ✨ New
+
+- 👋 **Welcome tour:** a quick, illustrated tour on first launch that ends by setting **you** up as the owner of your connections.
+- 👨‍👩‍👧 **People:** add family and friends with photos, contact numbers and colours. One *Father*, one *Mother*, one *Spouse*, and no sneaky "Dad" duplicates. 😉
+- 📱 **Devices:** Android phones, iPhones, tablets, routers and hotspots, each with fresh new artwork.
+- 🔀 **Dual SIM smarts:** mix physical SIMs and eSIMs however your phone allows. Full phones and taken slots simply can't be picked.
+- 📶 **Every kind of connection:** mobile SIMs (voice + data, **voice only**, data only, IoT), broadband, fixed wireless, data SIMs and more.
+- ⭐ **Important number:** give each person's banking / ID / OTP number a shiny *Important* badge (one per person).
+- 🏷️ **Operators your way:** ~110 built in, add your own, and use the **real logo** from an image on your phone.
+- ⚡ **Smarter recharges:** enter the **recharge date or the expiry date** and the other is worked out for you. Pick the plan type and even the exact expiry time. ⏰
+- 🔁 **Auto-renew:** turn it on and the same plan is recorded again automatically when the current one runs out. Set it and forget it!
+- 🧾 **Bills and payments** for broadband and postpaid lines, with partial payments, refunds and waivers.
+- 🔔 **Reminders** before recharges expire, bills fall due and plans renew, plus your own custom reminders.
+- 📊 **Expenses:** totals, trends, breakdowns and what's coming up, in every currency you use. Your chosen period is remembered.
+- 💬 **SMS import:** share or paste a recharge SMS and SIMKeeper fills in the details for you to check.
+- 🗂️ **Document vault** for receipts and bills, plus 💾 **backups** you can lock with a password.
+
+### 🎨 Designed to delight
+
+- 🫧 **Liquid Glass** navigation, buttons and sheets that feel right at home.
+- 🟣 **Material 3 Expressive** mode with a floating navigation bar for when you prefer solid surfaces.
+- 🌗 Light and dark themes, Android wallpaper colours, and a themed app icon on Android 13+.
+
+### 🔒 Privacy & security
+
+- 🌐 **No internet permission**, no account, no ads and no analytics.
+- 💬 **No SMS permission:** messages are only read when you share or paste them.
+- 🔐 Optional **AES-256 encrypted** backups. Your data stays yours.

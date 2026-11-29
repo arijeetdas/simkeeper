@@ -61,7 +61,7 @@ int monthlyEquivalent(int amountMinor, double cycleDays) {
 /// Bill state derived from its amount, due date and the payments recorded
 /// against it.
 ///
-/// Rules (also documented in the README):
+/// Rules (also documented in docs/DATABASE.md):
 /// * A waived bill owes nothing and counts as no expenditure.
 /// * Paid = payments − refunds ≥ bill amount; partially paid if > 0.
 /// * Unpaid or partially paid bills past their due date are overdue, but

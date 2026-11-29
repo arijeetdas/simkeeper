@@ -7,7 +7,7 @@ plugins {
 }
 
 // Release signing. Create android/key.properties (not committed) with
-// storeFile, storePassword, keyAlias and keyPassword — see README. Without it
+// storeFile, storePassword, keyAlias and keyPassword — see docs/RELEASING.md. Without it
 // release builds fall back to the debug key so they still build locally, but
 // such builds must not be published.
 val keystoreProperties = Properties()
@@ -33,7 +33,7 @@ android {
     defaultConfig {
         applicationId = "com.arijeet.simkeeper"
         // Android 7.0+: the lowest level supported by the current Flutter
-        // engine and every plugin in use (see README → Platform support).
+        // engine and every plugin in use (see README → Getting started).
         minSdk = maxOf(flutter.minSdkVersion, 24)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

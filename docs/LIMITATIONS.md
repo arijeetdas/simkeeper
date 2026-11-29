@@ -20,7 +20,7 @@
 
 ## iOS build
 * Development happened on **Windows with no Xcode**. The GitHub workflow builds an **unsigned** IPA on macOS, but the app has not been run on an iPhone. The iOS project is configured: bundle ID `com.arijeet.simkeeper`, deployment target iOS 15.0 (required by `liquid_glass_widgets`), app icons, launch screen, notification delegate, photo-library usage string. Swift Package Manager is used, so there is no Podfile.
-* The unsigned IPA cannot be installed as is; it must be signed with an Apple certificate and provisioning profile (see README → iOS).
+* The unsigned IPA cannot be installed as is; it must be signed with an Apple certificate and provisioning profile (see [RELEASING.md](RELEASING.md#-ios)).
 * WorkManager is not registered on iOS (no BGTaskScheduler identifiers are configured). iOS relies on schedules made while the app is open.
 * iOS device backups (iCloud/Finder) include app data according to the user's iOS settings; SIMKeeper itself never uploads anything.
 

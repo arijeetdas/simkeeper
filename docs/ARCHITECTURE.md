@@ -88,5 +88,5 @@ None of these packages contacts a server. The release Android manifest has no IN
 
 Both workflows run only when started by hand.
 
-* `.github/workflows/build.yml`: analyse and test, then in parallel a signed Android build (universal + per-ABI APKs and an AAB, renamed `SIMKeeper-v<version>-<type>`, signature checked) and an unsigned iOS IPA, attached to the run as artifacts. Signing setup is in the README.
+* `.github/workflows/build.yml`: analyse and test, then in parallel a signed Android build (universal + per-ABI APKs and an AAB, renamed `SIMKeeper-v<version>-<type>`, signature checked) and an unsigned iOS IPA, attached to the run as artifacts. Signing setup is in [RELEASING.md](RELEASING.md).
 * `.github/workflows/release.yml`: creates or updates the release `v<version>` titled *SIMKeeper v<version>* from the version's `CHANGELOG.md` section, the commits since the previous version and GitHub's generated notes. Running it again for the same version appends only the new commits and moves the tag. Builds are attached by hand.

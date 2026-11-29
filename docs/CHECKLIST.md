@@ -131,6 +131,6 @@ Legend: ✅ implemented · 🧪 covered by automated tests · 📱 checked on an
 | GitHub Actions *Build* (manual): analyse + test, signed universal and per-ABI APKs and AAB named `SIMKeeper-v<version>-<type>`, unsigned `SIMKeeper-v<version>-iOS.ipa` | ✅ (written; not yet run on GitHub) |
 | GitHub Actions *Release* (manual): tag `v<version>`, title *SIMKeeper v<version>*, notes from `CHANGELOG.md` + commits + GitHub's generated notes; reruns for the same version append only new commits | ✅ (logic dry-run locally; not yet run on GitHub) |
 | Signed with a release key | ✅ in CI via repository secrets (required; signature checked). Local builds use `android/key.properties`, else the debug key |
-| iOS archive / IPA | ⚠️ unsigned IPA from CI; signing needs an Apple certificate (see README) |
+| iOS archive / IPA | ⚠️ unsigned IPA from CI; signing needs an Apple certificate (see [RELEASING.md](RELEASING.md#-ios)) |
 | Physical device testing | ⚠️ Android: vivo I2221 / Android 16, partial (see TEST_RESULTS). iPhone: not done |
 | Home-screen widget | not implemented (optional in the spec) |
