@@ -1,0 +1,203 @@
+# Builds SIMKeeper for Android (signed APKs + AAB) and iOS (unsigned IPA).
+#
+# Outputs, named from the version in pubspec.yaml (e.g. 1.0.0):
+#   SIMKeeper-v1.0.0-Universal.apk
+#   SIMKeeper-v1.0.0-arm64-v8a.apk
+#   SIMKeeper-v1.0.0-armeabi-v7a.apk
+#   SIMKeeper-v1.0.0-x86_64.apk
+#   SIMKeeper-v1.0.0-PlayStore.aab
+#   SIMKeeper-v1.0.0-iOS.ipa            (unsigned)
+#   SHA256SUMS-android.txt / SHA256SUMS-ios.txt
+#
+# Run it from the Actions tab ("Run workflow"). The files are attached to the
+# run as two artifacts (Android and iOS); download them and add them to the
+# release made by the Release workflow (release.yml).
+#
+# Android signing needs four repository secrets (Settings → Secrets and
+# variables → Actions); see README → "Release signing":
+#   ANDROID_KEYSTORE_BASE64   the .jks file, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD
+#   ANDROID_KEY_ALIAS
+#   ANDROID_KEY_PASSWORD
+# Without them the Android job stops instead of producing debug-signed APKs.
+
+name: Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  check:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: dart analyze lib test integration_test test_driver
+
+      - name: Test
+        run: flutter test
+
+  android:
+    name: Android (signed APKs + AAB)
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//; s/\+.*//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building SIMKeeper v$VERSION"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "${GITHUB_REF#refs/tags/v}" != "$VERSION" ]]; then
+            echo "::warning::Tag ${GITHUB_REF#refs/tags/} does not match pubspec version $VERSION"
+          fi
+
+      - name: Set up release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Android signing secrets are missing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see README → Release signing)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks
+          # storeFile is resolved relative to android/app (build.gradle.kts).
+          cat > android/key.properties <<EOF
+          storeFile=release-keystore.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Build universal APK
+        run: |
+          flutter build apk --release
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk \
+            "dist/SIMKeeper-v${{ steps.version.outputs.version }}-Universal.apk"
+
+      - name: Build per-ABI APKs
+        run: |
+          flutter build apk --release --split-per-abi
+          V="${{ steps.version.outputs.version }}"
+          for ABI in arm64-v8a armeabi-v7a x86_64; do
+            cp "build/app/outputs/flutter-apk/app-$ABI-release.apk" "dist/SIMKeeper-v$V-$ABI.apk"
+          done
+
+      - name: Build app bundle (Google Play)
+        run: |
+          flutter build appbundle --release
+          cp build/app/outputs/bundle/release/app-release.aab \
+            "dist/SIMKeeper-v${{ steps.version.outputs.version }}-PlayStore.aab"
+
+      - name: Check the APKs are signed with the release key
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          for APK in dist/*.apk; do
+            echo "== $APK"
+            CERTS=$("$APKSIGNER" verify --print-certs "$APK")
+            echo "$CERTS" | grep -E "Signer #1 certificate (DN|SHA-256)"
+            if echo "$CERTS" | grep -q "CN=Android Debug"; then
+              echo "::error::$APK is signed with the debug key"
+              exit 1
+            fi
+          done
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/key.properties android/app/release-keystore.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SIMKeeper-v${{ steps.version.outputs.version }}-android
+          path: dist/*
+          if-no-files-found: error
+
+  ios:
+    name: iOS (unsigned IPA)
+    needs: check
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Read version from pubspec.yaml
+        id: version
+        run: |
+          VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//; s/\+.*//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Build (no code signing)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package IPA
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          mkdir -p dist Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "dist/SIMKeeper-v$V-iOS.ipa" Payload
+          rm -rf Payload
+          cd dist && shasum -a 256 * > SHA256SUMS-ios.txt && cat SHA256SUMS-ios.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SIMKeeper-v${{ steps.version.outputs.version }}-ios
+          path: dist/*
+          if-no-files-found: error
