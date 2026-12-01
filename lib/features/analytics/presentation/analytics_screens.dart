@@ -842,11 +842,13 @@ class _Summary extends ConsumerWidget {
                     size: 18,
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    '${change >= 0 ? '+' : ''}${change.toStringAsFixed(0)}% vs previous ${range.start.daysUntil(range.end) + 1} days',
-                    style: TextStyle(
-                      color: on.withValues(alpha: 0.9),
-                      fontSize: 12.5,
+                  Flexible(
+                    child: Text(
+                      '${change >= 0 ? '+' : ''}${change.toStringAsFixed(0)}% vs previous ${range.start.daysUntil(range.end) + 1} days',
+                      style: TextStyle(
+                        color: on.withValues(alpha: 0.9),
+                        fontSize: 12.5,
+                      ),
                     ),
                   ),
                 ],

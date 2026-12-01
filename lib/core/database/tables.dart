@@ -535,3 +535,54 @@ class SmsImports extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// Plans the user buys often, saved to fill the recharge and bill forms in
+/// one tap. Added in schema 4.
+@DataClassName('PlanPreset')
+class PlanPresets extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+
+  /// prepaid (recharges) or billing (postpaid bills).
+  TextColumn get serviceModel => textEnum<ServiceModel>()();
+
+  /// Operator the plan belongs to; null = any operator.
+  TextColumn get providerId => text().nullable().references(
+    Providers,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+
+  /// Price before tax, in minor units.
+  IntColumn get basePrice =>
+      integer().check(basePrice.isBiggerOrEqualValue(0))();
+  TextColumn get currency => text().withDefault(const Constant('INR'))();
+
+  /// Add GST on top of [basePrice].
+  BoolColumn get addGst => boolean().withDefault(const Constant(false))();
+  IntColumn get gstPercent => integer().withDefault(const Constant(18))();
+
+  TextColumn get planType => textEnum<RechargePlanType>().withDefault(
+    Constant(RechargePlanType.combo.name),
+  )();
+
+  /// Prepaid validity.
+  TextColumn get validityKind =>
+      textEnum<ValidityKind>().withDefault(Constant(ValidityKind.days.name))();
+  IntColumn get validityValue => integer().nullable()();
+
+  /// Postpaid billing cycle.
+  TextColumn get billingCycle => textEnum<BillingCycle>().withDefault(
+    Constant(BillingCycle.monthly.name),
+  )();
+
+  TextColumn get dataAllowance => text().nullable()();
+  TextColumn get callingBenefits => text().nullable()();
+  TextColumn get smsBenefits => text().nullable()();
+  TextColumn get description => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

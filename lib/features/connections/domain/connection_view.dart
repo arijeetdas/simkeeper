@@ -1,5 +1,6 @@
 import '../../../core/database/app_database.dart';
 import '../../../core/utilities/local_date.dart';
+import '../../../core/utilities/money.dart';
 import '../../../core/utilities/phone_utils.dart';
 import '../../../shared/models/enums.dart';
 import '../../payments/domain/billing_schedule.dart';
@@ -38,6 +39,7 @@ class ConnectionView {
     this.device,
     this.estimatedMonthly,
     this.estimateCurrency,
+    this.estimateBasis,
   });
 
   final Connection connection;
@@ -73,6 +75,10 @@ class ConnectionView {
   /// Estimated recurring cost per month in minor units (not actual spend).
   final int? estimatedMonthly;
   final String? estimateCurrency;
+
+  /// How [estimatedMonthly] was worked out, e.g. "₹848 for 1 month" or
+  /// "₹299 every 28 days (13 times a year)".
+  final String? estimateBasis;
 
   String get id => connection.id;
   ConnectionKind get kind => connection.kind;
@@ -267,6 +273,7 @@ class ConnectionViewBuilder {
     ConnectionStatus derived;
     int? estimate;
     String? currency;
+    String? basis;
 
     if (prepaid) {
       coverage = rules.coverage(
@@ -286,8 +293,22 @@ class ConnectionViewBuilder {
       }
       final latest = sortedRecharges.isEmpty ? null : sortedRecharges.first;
       if (latest != null && latest.expiryDate != null) {
-        final days = latest.rechargeDate.daysUntil(latest.expiryDate!) + 1;
-        estimate = monthlyEquivalent(latest.amount, days.toDouble());
+        final price = Money.formatMinor(latest.amount, latest.currency);
+        final months = latest.validityValue ?? 0;
+        if (latest.validityKind == ValidityKind.months && months > 0) {
+          // Month-based plans: exactly the price per month.
+          estimate = roundToMajor(latest.amount / months);
+          basis = months == 1
+              ? '$price for 1 month'
+              : '$price for $months months';
+        } else {
+          final days = latest.rechargeDate.daysUntil(latest.expiryDate!) + 1;
+          estimate = monthlyEquivalent(latest.amount, days.toDouble());
+          final perYear = 365.2425 / days;
+          basis =
+              '$price every $days day${days == 1 ? '' : 's'}'
+              '${days < 365 ? ' (about ${perYear.round()} times a year)' : ''}';
+        }
         currency = latest.currency;
       }
     } else {
@@ -320,6 +341,14 @@ class ConnectionViewBuilder {
         );
         estimate = monthlyEquivalent(billing.amount, schedule.averageCycleDays);
         currency = billing.currency;
+        final every = switch (billing.cycle) {
+          BillingCycle.monthly => 'every month',
+          BillingCycle.yearly => 'every year',
+          BillingCycle.customDays => 'every ${billing.cycleDays ?? 30} days',
+          final c => 'every ${c.months} months',
+        };
+        basis =
+            '${Money.formatMinor(billing.amount, billing.currency)} bill $every';
       }
     }
     deadlines.sort((a, b) => a.date.compareTo(b.date));
@@ -351,6 +380,7 @@ class ConnectionViewBuilder {
       deadlines: dormant ? const [] : deadlines,
       estimatedMonthly: dormant ? null : estimate,
       estimateCurrency: currency,
+      estimateBasis: dormant ? null : basis,
     );
   }
 }

@@ -19,6 +19,26 @@ class BackupPasswordException extends BackupFormatException {
     : super('Wrong password, or the backup file has been modified.');
 }
 
+/// Backup files use their own extension. Older `.json` backups are not
+/// accepted any more.
+const kBackupExtension = 'simk';
+
+/// `.simk` has no registered media type; a generic binary type keeps file
+/// savers and share targets from renaming it to `.json` or `.txt`.
+const kBackupMimeType = 'application/octet-stream';
+
+/// `simkeeper-backup-20261201-1430.simk` (or `…-protected.simk`).
+String backupFileName(DateTime now, {bool protected = false}) {
+  String two(int n) => n.toString().padLeft(2, '0');
+  return 'simkeeper-backup-${now.year}${two(now.month)}${two(now.day)}'
+      '-${two(now.hour)}${two(now.minute)}'
+      '${protected ? '-protected' : ''}.$kBackupExtension';
+}
+
+/// Whether [fileName] is a SIMKeeper backup by its extension.
+bool isBackupFileName(String fileName) =>
+    fileName.toLowerCase().endsWith('.$kBackupExtension');
+
 /// The table sections a backup can contain, in foreign-key-safe insert order.
 const kBackupTables = [
   'owners',
@@ -35,6 +55,7 @@ const kBackupTables = [
   'customReminders',
   'timelineEvents',
   'attachments',
+  'planPresets',
 ];
 
 /// Parsed contents of a backup file.
@@ -78,8 +99,9 @@ class BackupCodec {
 
   /// Highest schema this build can restore.
   /// 2 added `providers.customLogoPath` and `recharges.planType`;
-  /// 3 added `recharges.autoRenew` and `recharges.expiryMinutes`.
-  static const currentSchemaVersion = 3;
+  /// 3 added `recharges.autoRenew` and `recharges.expiryMinutes`;
+  /// 4 added the `planPresets` table.
+  static const currentSchemaVersion = 4;
 
   final int kdfIterations;
   final Random _random;

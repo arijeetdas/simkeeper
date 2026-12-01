@@ -14,6 +14,8 @@ import '../../../core/widgets/visuals.dart';
 import '../../../shared/models/enums.dart';
 import '../../../shared/providers/providers.dart';
 import '../../attachments/presentation/attachments_section.dart';
+import '../../plans/domain/plan_pricing.dart';
+import '../../plans/presentation/plan_screens.dart';
 import '../domain/billing_schedule.dart';
 
 class BillFormScreen extends ConsumerStatefulWidget {
@@ -209,6 +211,18 @@ class _BillFormScreenState extends ConsumerState<BillFormScreen> {
           ),
       ],
       children: [
+        // Postpaid presets fill the bill amount (price + GST).
+        PlanPresetNotice(
+          model: ServiceModel.billing,
+          providerId: v?.connection.providerId,
+          onPicked: (p) {
+            setState(() {
+              _amount.text = minorToText(PlanPricing.totalOf(p));
+              _currency = p.currency;
+            });
+            showSnack(context, 'Amount filled from ${p.name}');
+          },
+        ),
         FormSection(
           children: [
             if (v != null)

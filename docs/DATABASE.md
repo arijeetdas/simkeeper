@@ -1,6 +1,6 @@
 # SIMKeeper database schema
 
-SQLite via [Drift](https://drift.simonbinder.eu/) (`lib/core/database/`). Schema version **3**.
+SQLite via [Drift](https://drift.simonbinder.eu/) (`lib/core/database/`). Schema version **4**.
 Every table uses a text UUID primary key, so backups from different phones merge without renumbering.
 
 Conventions:
@@ -121,6 +121,10 @@ Indexes: connection_id, expiry_date, recharge_date.
 
 **Auto-renew** (`RechargeRepository.applyAutoRenewals`, run when the app opens or resumes): for each active connection whose latest recharge has `auto_renew` and ended before today, the same plan is added from the day after it ended (same amount, validity, benefits, payer and expiry time; `source = autoRenew`), repeating until a period covers today.
 
+### plan_presets — saved plans (added in schema 4)
+`id`, `name`, `service_model` (prepaid or billing), `provider_id?` (FK providers, SET NULL; null = any operator), `base_price` (minor units, before tax), `currency`, `add_gst` (bool), `gst_percent` (18), `plan_type`, `validity_kind` + `validity_value?` (prepaid), `billing_cycle` (postpaid), `data_allowance?`, `calling_benefits?`, `sms_benefits?`, `description?`, timestamps.
+Price paid = base + GST when `add_gst` (`PlanPricing`). The recharge form fills amount, validity, plan type, name and benefits from a prepaid preset (never the dates); the bill form fills the amount from a postpaid one. GST defaults on for postpaid and off for prepaid presets.
+
 ### bills — bills for billed connections (financial, **RESTRICT**)
 `id`, `connection_id`, `amount`, `currency`, `period_start?`, `period_end?`, `bill_date?`, `due_date`, `is_waived`, `notes?`, `source`, timestamps.
 Only *waived* is stored. Paid, partially paid, pending and overdue are **derived** from payments and the due date (`billState()` in `lib/features/payments/domain/billing_schedule.dart`).
@@ -166,7 +170,11 @@ Implemented in `lib/features/analytics/domain/expense_ledger.dart`:
 * **Bills are obligations, not spending.** A bill counts only as it is paid. Partial payments count as paid so far, and **waived** bills count as nothing.
 * Connections marked **exclude from expenses** are left out of shared summaries (still shown on their own screen).
 * Totals are kept **per currency** and never converted.
-* **Estimated recurring cost** is a separate figure: billing-plan amount ÷ cycle, or last recharge ÷ its validity, normalised to a 30.44-day month.
+* **Estimated recurring cost** is a separate figure, rounded to whole currency units:
+  * month-based recharges: price ÷ months (₹848 for 1 month → ₹848);
+  * day-based recharges: price × 30.44 ÷ days (₹299 every 28 days → ₹325, because it is bought about 13 times a year);
+  * bills: plan amount ÷ cycle over the same average month.
+  Each connection carries a short explanation (`estimateBasis`), shown on its screen and in the breakdown behind the Home estimate.
 
 ## Migrations
 
@@ -176,7 +184,8 @@ Implemented in `lib/features/analytics/domain/expense_ledger.dart`:
 |---|---|
 | 1 → 2 | add `providers.custom_logo_path` and `recharges.plan_type`; make exactly one owner Self + primary (the primary owner, else the first Self; other Self entries become Other) |
 | 2 → 3 | add `recharges.auto_renew` and `recharges.expiry_minutes` |
+| 3 → 4 | create `plan_presets` |
 
-Bump `schemaVersion` with every schema change and add a step. Backups carry their own `schemaVersion` (currently 3). Older backups get defaults for newer columns on restore (`BackupService._columnDefaults`), and a backup from a newer schema is refused with a clear message.
+Bump `schemaVersion` with every schema change and add a step. Backups are `.simk` files (older `.json` backups are not accepted). They carry their own `schemaVersion` (currently 4) and include plan presets. Older backups get defaults for newer columns on restore (`BackupService._columnDefaults`), and a backup from a newer schema is refused with a clear message.
 
 When a backup is **merged**, its Self, Father, Mother and Spouse are matched to the people already on the phone instead of being duplicated, and an important number that would be a person's second one is restored without the flag.

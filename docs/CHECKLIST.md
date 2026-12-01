@@ -114,7 +114,7 @@ Legend: ✅ implemented · 🧪 covered by automated tests · 📱 checked on an
 | Item | Status |
 |---|---|
 | Document vault: attach to connection/recharge/bill/payment, view images, open/share others, rename, delete, missing-file handling | ✅ 🧪 |
-| JSON backup of all tables + settings (+ optional files), save to file or share | ✅ 🧪 |
+| Backup to a `.simk` file (all tables + settings + optional files), save or share; `.json` backups from earlier builds are no longer accepted | ✅ 🧪 |
 | Validation (format, schema version, rows, unsafe paths), all-or-nothing restore, merge/replace, duplicate handling, relationship repair | ✅ 🧪 |
 | Password protection: AES-256-GCM + PBKDF2-HMAC-SHA256 (150k), wrong password/tamper detected | ✅ 🧪 |
 | Reminders rebuilt after restore | ✅ |

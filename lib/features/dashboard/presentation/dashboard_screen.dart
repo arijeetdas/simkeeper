@@ -209,6 +209,90 @@ void _openConnections(
 
 // ------------------------------------------------------------------ hero
 
+/// Lists each connection's share of the estimated monthly cost and how it
+/// was worked out.
+Future<void> showEstimateBreakdown(
+  BuildContext context,
+  WidgetRef ref,
+  List<ConnectionView> views,
+) {
+  final items =
+      views
+          .where(
+            (v) =>
+                v.estimatedMonthly != null && !v.connection.excludeFromExpenses,
+          )
+          .toList()
+        ..sort((a, b) => b.estimatedMonthly!.compareTo(a.estimatedMonthly!));
+  final total = estimatedMonthly(views);
+  return showAppSheet<void>(
+    context,
+    ref,
+    clearGlass: true,
+    tall: items.length > 5,
+    builder: (ctx) {
+      final theme = Theme.of(ctx);
+      final scheme = theme.colorScheme;
+      return ListView(
+        shrinkWrap: true,
+        padding: EdgeInsets.fromLTRB(
+          16,
+          sheetTopPadding(ctx),
+          16,
+          sheetBottomInset(ctx),
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(
+              'Estimated monthly cost',
+              style: theme.textTheme.titleLarge,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 2, 4, 12),
+            child: Text(
+              '≈ ${Fmt.totals(total)} a month',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          for (final v in items)
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: ProviderLogo(
+                provider: v.provider,
+                kind: v.kind,
+                size: 36,
+              ),
+              title: Text(v.title),
+              subtitle: Text(v.estimateBasis ?? v.identifier),
+              trailing: Text(
+                '≈ ${Fmt.money(v.estimatedMonthly!, v.estimateCurrency!)}',
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(
+              "Based on each connection's latest recharge or bill, spread "
+              'over an average month and rounded. Monthly plans count at '
+              'their price. Day-based packs count a little higher than '
+              'their price: a 28-day pack is bought about 13 times a year, '
+              'not 12. Connections left out of expenses are not included.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 class _SpendHero extends ConsumerWidget {
   const _SpendHero({required this.views, required this.today});
 
@@ -289,15 +373,45 @@ class _SpendHero extends ConsumerWidget {
                         style: TextStyle(color: onHero.withValues(alpha: 0.85)),
                       ),
                     const SizedBox(height: 6),
-                    Text(
-                      estimate.isEmpty
-                          ? 'Record recharges and bills to see estimates'
-                          : 'Usually ≈ ${Fmt.totals(estimate)} a month',
-                      style: TextStyle(
-                        color: onHero.withValues(alpha: 0.85),
-                        fontSize: 13,
+                    if (estimate.isEmpty)
+                      Text(
+                        'Record recharges and bills to see estimates',
+                        style: TextStyle(
+                          color: onHero.withValues(alpha: 0.85),
+                          fontSize: 13,
+                        ),
+                      )
+                    else
+                      // Tap to see how the estimate is made up.
+                      Semantics(
+                        button: true,
+                        hint: 'Shows how the estimate is worked out',
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () =>
+                              showEstimateBreakdown(context, ref, views),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  'Usually ≈ ${Fmt.totals(estimate)} a month',
+                                  style: TextStyle(
+                                    color: onHero.withValues(alpha: 0.85),
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              Icon(
+                                Icons.info_outline_rounded,
+                                size: 15,
+                                color: onHero.withValues(alpha: 0.85),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 14),
                     SizedBox(
                       height: 54,

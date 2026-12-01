@@ -66,6 +66,7 @@ A family can easily juggle a dozen numbers: your own SIMs, your parents' phones,
 
 ### 💸 Recharges, bills and money
 - ⚡ Add a recharge by its **recharge date or expiry date**: the other is worked out for you.
+- 📋 **Plan presets:** save your usual plans (with optional 18% GST) and fill recharges and bills in one tap.
 - 🔁 **Auto-renew:** the same plan is recorded again when it runs out.
 - ⏰ Exact expiry time (like 23:59) when your operator gives one.
 - 🧾 Broadband and postpaid bills with partial payments, refunds and waivers.
@@ -107,13 +108,9 @@ Grab the latest build from **[Releases](https://github.com/arijeetdas/simkeeper/
 
 | ℹ️ App info | |
 |---|---|
-| 🏷️ **Version** | **1.0.0** |
-| 🔢 **Build number** | **1** |
 | 📦 **Package ID** | `com.arijeet.simkeeper` |
 | 🤖 **Android** | 7.0 (API 24) or newer |
 | 🍎 **iOS** | 15.0 or newer |
-
-<sub>The version and build come from `version: 1.0.0+1` in [`pubspec.yaml`](pubspec.yaml) (`<version>+<build>`). The version badge at the top always shows the current value.</sub>
 
 | File | Pick it if… |
 |---|---|

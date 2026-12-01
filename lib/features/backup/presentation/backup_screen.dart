@@ -50,12 +50,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     return _encrypt ? service.codec.encrypt(json, _password.text) : json;
   }
 
-  String get _fileName {
-    final now = DateTime.now();
-    String two(int n) => n.toString().padLeft(2, '0');
-    return 'simkeeper-backup-${now.year}${two(now.month)}${two(now.day)}-${two(now.hour)}${two(now.minute)}'
-        '${_encrypt ? '-protected' : ''}.json';
-  }
+  String get _fileName => backupFileName(DateTime.now(), protected: _encrypt);
 
   bool _validatePassword() {
     if (!_encrypt) return true;
@@ -85,7 +80,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       final uri = await FilePicker.saveFile(
         fileName: _fileName,
         bytes: Uint8List.fromList(utf8.encode(text)),
-        mimeType: 'application/json',
+        mimeType: kBackupMimeType,
         dialogTitle: 'Save SIMKeeper backup',
       );
       setState(
@@ -113,7 +108,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       await file.writeAsString(text, flush: true);
       await SharePlus.instance.share(
         ShareParams(
-          files: [XFile(file.path, mimeType: 'application/json')],
+          files: [XFile(file.path, mimeType: kBackupMimeType)],
           subject: 'SIMKeeper backup',
         ),
       );
@@ -129,11 +124,23 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   Future<void> _restore() async {
-    final files = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const ['json'],
-    );
+    // Any file: Android's picker can't filter by an extension it doesn't
+    // know, so the name is checked after picking instead.
+    final files = await FilePicker.pickFiles(type: FileType.any);
     if (files.isEmpty || !mounted) return;
+    final name = files.first.name;
+    if (!isBackupFileName(name)) {
+      final oldJson = name.toLowerCase().endsWith('.json');
+      setState(
+        () => _status = oldJson
+            ? 'Older .json backups are no longer supported. Choose a '
+                  'SIMKeeper backup (.$kBackupExtension).'
+            : 'That is not a SIMKeeper backup. Choose a '
+                  '.$kBackupExtension file.',
+      );
+      showSnack(context, _status!, error: true);
+      return;
+    }
     setState(() {
       _busy = true;
       _status = 'Reading backup…';
@@ -275,8 +282,9 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             const Padding(
               padding: EdgeInsets.fromLTRB(20, 4, 20, 8),
               child: Text(
-                'Backups are JSON files that you save wherever you choose. SIMKeeper never uploads them. '
-                'Use a backup to move to a new phone or to keep a copy.',
+                'Backups are .simk files that you save wherever you choose. SIMKeeper never uploads them. '
+                'Use a backup to move to a new phone or to keep a copy. Older .json backups '
+                "can't be restored.",
               ),
             ),
             SectionCard(

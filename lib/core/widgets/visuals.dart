@@ -182,8 +182,10 @@ class _Monogram extends StatelessWidget {
   }
 }
 
-/// Owner photo (stored locally) or coloured initials.
-class OwnerAvatar extends StatelessWidget {
+/// Owner photo (stored locally) or coloured initials. When [photoFile] isn't
+/// given, the owner's saved photo is looked up, so every avatar in the app
+/// shows the photo.
+class OwnerAvatar extends ConsumerWidget {
   const OwnerAvatar({
     super.key,
     required this.owner,
@@ -198,9 +200,15 @@ class OwnerAvatar extends StatelessWidget {
   final File? photoFile;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     final o = owner;
+    var photoFile = this.photoFile;
+    final path = o?.photoPath;
+    if (photoFile == null && path != null) {
+      final f = ref.read(fileStorageProvider).resolve(path);
+      if (f.existsSync()) photoFile = f;
+    }
     final color = o?.colorValue != null
         ? Color(o!.colorValue!)
         : scheme.secondaryContainer;
@@ -210,7 +218,8 @@ class OwnerAvatar extends StatelessWidget {
     if (photoFile != null) {
       return CircleAvatar(
         radius: size / 2,
-        backgroundImage: FileImage(photoFile!),
+        backgroundColor: color,
+        backgroundImage: FileImage(photoFile),
       );
     }
     final initials = o == null

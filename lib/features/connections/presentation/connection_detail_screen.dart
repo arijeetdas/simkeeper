@@ -549,6 +549,8 @@ class _DetailsCard extends ConsumerWidget {
           subtitle: Text(
             v.owner == null
                 ? 'Owner'
+                : v.owner!.relationship == Relationship.self
+                ? 'Owner · You'
                 : 'Owner · ${v.owner!.customRelationship ?? v.owner!.relationship.label}',
           ),
           trailing: const Icon(Icons.chevron_right),
@@ -557,7 +559,9 @@ class _DetailsCard extends ConsumerWidget {
               : () => context.push('/owner/${v.owner!.id}'),
         ),
         ListTile(
-          leading: const Icon(Icons.account_balance_wallet_outlined),
+          leading: v.payer == null && v.owner == null
+              ? const Icon(Icons.account_balance_wallet_outlined)
+              : OwnerAvatar(owner: v.payer ?? v.owner, size: 36),
           title: Text(v.payer?.name ?? '${v.ownerName} (owner)'),
           subtitle: const Text('Paid by'),
           trailing: const Icon(Icons.edit_outlined, size: 20),
@@ -909,7 +913,8 @@ class _ExpenseCard extends StatelessWidget {
         if (v.estimatedMonthly != null)
           InfoRow(
             'Estimated per month',
-            '≈ ${Fmt.money(v.estimatedMonthly!, v.estimateCurrency!)}',
+            '≈ ${Fmt.money(v.estimatedMonthly!, v.estimateCurrency!)}'
+                '${v.estimateBasis == null ? '' : '\nfrom ${v.estimateBasis}'}',
             icon: Icons.trending_flat,
           ),
       ],
@@ -1021,14 +1026,9 @@ class _MoreMenu extends ConsumerWidget {
             if (s != null) await repo.setServiceStatus(v.id, s);
           },
         ),
-        MenuAction(
-          'Record number port',
-          Icons.compare_arrows_rounded,
-          () async {
-            if (context.mounted) await _recordPort(context, ref, v);
-          },
-          subtitle: 'Provider change',
-        ),
+        MenuAction('Port provider', Icons.compare_arrows_rounded, () async {
+          if (context.mounted) await _recordPort(context, ref, v);
+        }),
         MenuAction('Add custom reminder', Icons.alarm_add_outlined, () {
           context.push('/reminders/custom/new?connection=${v.id}');
         }),

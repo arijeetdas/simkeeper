@@ -33,6 +33,7 @@ const kDefaultReminderMinutes = 9 * 60;
     TimelineEvents,
     Attachments,
     SmsImports,
+    PlanPresets,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -49,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bumped whenever the schema changes; see [migration].
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -66,6 +67,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 3) {
         await m.addColumn(recharges, recharges.autoRenew);
         await m.addColumn(recharges, recharges.expiryMinutes);
+      }
+      if (from < 4) {
+        await m.createTable(planPresets);
       }
     },
     beforeOpen: (details) async {

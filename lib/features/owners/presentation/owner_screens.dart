@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:file_picker/file_picker.dart';
@@ -15,6 +16,7 @@ import '../../../core/utilities/phone_utils.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/form_kit.dart';
 import '../../../core/widgets/glass_ui.dart';
+import '../../../core/widgets/photo_crop.dart';
 import '../../../core/widgets/pickers.dart';
 import '../../../core/widgets/visuals.dart';
 import '../../../shared/models/enums.dart';
@@ -706,18 +708,32 @@ class _OwnerFormScreenState extends ConsumerState<OwnerFormScreen> {
           isSelf: _isSelf,
         );
 
+  /// Picks an image and lets the user crop it before it is used.
   Future<void> _pickPhoto() async {
     final files = await FilePicker.pickFiles(type: FileType.image);
-    if (files.isEmpty) return;
-    final f = files.first;
-    final storage = ref.read(fileStorageProvider);
-    final rel = f.path != null
-        ? await storage.importFile(f.path!, folder: FileStorage.photosFolder)
-        : await storage.writeBytes(
-            await f.readAsBytes(),
-            folder: FileStorage.photosFolder,
-            extension: '.${f.extension ?? 'jpg'}',
-          );
+    if (files.isEmpty || !mounted) return;
+    await _cropAndUse(await files.first.readAsBytes());
+  }
+
+  /// Re-frames the current photo.
+  Future<void> _adjustPhoto() async {
+    final path = _photo;
+    if (path == null) return;
+    final bytes = await ref.read(fileStorageProvider).readBytes(path);
+    if (bytes == null || !mounted) return;
+    await _cropAndUse(Uint8List.fromList(bytes));
+  }
+
+  Future<void> _cropAndUse(Uint8List bytes) async {
+    final cropped = await cropPhoto(context, bytes);
+    if (cropped == null || !mounted) return;
+    final rel = await ref
+        .read(fileStorageProvider)
+        .writeBytes(
+          cropped,
+          folder: FileStorage.photosFolder,
+          extension: '.png',
+        );
     _newFiles.add(rel);
     setState(() => _photo = rel);
   }
@@ -867,13 +883,20 @@ class _OwnerFormScreenState extends ConsumerState<OwnerFormScreen> {
               ],
             ),
             if (_photo != null)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => setState(() => _photo = null),
-                  icon: const Icon(Icons.close, size: 16),
-                  label: const Text('Remove photo'),
-                ),
+              Wrap(
+                spacing: 4,
+                children: [
+                  TextButton.icon(
+                    onPressed: _adjustPhoto,
+                    icon: const Icon(Icons.crop_rounded, size: 16),
+                    label: const Text('Adjust'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => setState(() => _photo = null),
+                    icon: const Icon(Icons.close, size: 16),
+                    label: const Text('Remove photo'),
+                  ),
+                ],
               ),
           ],
         ),

@@ -3,14 +3,16 @@
 #
 #   Tag:    v<version>              (e.g. v1.0.0)
 #   Title:  SIMKeeper v<version>
-#   Notes:  the "## [<version>]" section of CHANGELOG.md, the commits since
-#           the previous version, and GitHub's generated release notes
-#           (merged pull requests, new contributors, full-changelog link).
+#   Notes:  built by .github/scripts/release_notes.sh: a header with the
+#           version and build, the "## [<version>]" section of CHANGELOG.md,
+#           a downloads table with the file names, install steps,
+#           requirements, checksums, the commits and GitHub's generated notes,
+#           and a note from the developer.
 #
 # Running it again for the same version (tag already exists) updates that
-# release instead of making a new one: the CHANGELOG section is refreshed,
-# only the commits added since the last run are appended under a dated
-# "Update" heading, and the tag moves to the latest commit. Files you
+# release instead of making a new one: every section is rebuilt except
+# "Changes", where only the commits added since the last run are appended
+# under a dated "Update" heading, and the tag moves to the latest commit. Files you
 # uploaded to the release are kept. Builds are not attached here; download
 # them from the Build workflow and add them to the release yourself.
 
@@ -49,130 +51,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DRAFT: ${{ inputs.draft }}
           PRERELEASE: ${{ inputs.prerelease }}
-        run: |
-          set -euo pipefail
-          git fetch --tags --force
-
-          VERSION=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//; s/\+.*//')
-          TAG="v$VERSION"
-          TITLE="SIMKeeper v$VERSION"
-          REPO="$GITHUB_REPOSITORY"
-          HEAD=$(git rev-parse HEAD)
-          TODAY=$(date -u +%Y-%m-%d)
-          echo "Version $VERSION → tag $TAG at ${HEAD:0:7}"
-
-          # The "## [VERSION]" section of CHANGELOG.md, without its heading.
-          changelog() {
-            [ -f CHANGELOG.md ] || return 0
-            awk -v v="$VERSION" '
-              index($0, "## [" v "]") == 1 { on = 1; next }
-              on && index($0, "## [") == 1 { exit }
-              on { print }
-            ' CHANGELOG.md | sed -e '/./,$!d'
-          }
-
-          # Commits as a bullet list (no merge commits), newest first.
-          commits() {
-            git log --no-merges --pretty='- %s ([`%h`](https://github.com/'"$REPO"'/commit/%H))' "$1" | head -200
-          }
-
-          # GitHub's own release notes for TAG at HEAD, optionally since $1.
-          # (NOTES_TAG lets an update ask for "since TAG" using a tag name
-          # that doesn't exist yet, aimed at the latest commit.)
-          generated() {
-            local args=(-f "tag_name=${NOTES_TAG:-$TAG}" -f "target_commitish=$HEAD")
-            if [ -n "${1:-}" ]; then args+=(-f "previous_tag_name=$1"); fi
-            gh api "repos/$REPO/releases/generate-notes" "${args[@]}" -q .body || true
-          }
-
-          # The CHANGELOG block sits between markers so it can be refreshed
-          # on later runs without touching the rest of the notes.
-          changelog_block() {
-            local section
-            section=$(changelog)
-            echo "<!-- changelog:start -->"
-            echo "## What's new in $VERSION"
-            echo
-            if [ -n "$section" ]; then
-              echo "$section"
-            else
-              echo "_No CHANGELOG.md entry for $VERSION yet._"
-            fi
-            echo "<!-- changelog:end -->"
-          }
-
-          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-            # ---------------------------------------------- update existing
-            OLD=$(git rev-list -n 1 "$TAG")
-            if [ "$OLD" = "$HEAD" ]; then
-              echo "::notice::$TAG already points at the latest commit; only the CHANGELOG section is refreshed."
-            fi
-            gh release view "$TAG" --repo "$REPO" --json body -q .body > old.md
-
-            # Everything after the changelog block is kept as it was.
-            awk '/<!-- changelog:end -->/ { found = 1; next } found' old.md > rest.md
-            if ! grep -q '<!-- changelog:end -->' old.md; then cp old.md rest.md; fi
-
-            {
-              changelog_block
-              cat rest.md
-              if [ "$OLD" != "$HEAD" ]; then
-                echo
-                echo "### Update · $TODAY"
-                echo
-                commits "$OLD..$HEAD"
-                PRS=$(NOTES_TAG="$TAG-next-$GITHUB_RUN_ID" generated "$TAG" | grep -E '^\* ' || true)
-                if [ -n "$PRS" ]; then
-                  echo
-                  echo "**Pull requests**"
-                  echo
-                  echo "$PRS"
-                fi
-                echo
-                echo "**Compare:** https://github.com/$REPO/compare/${OLD:0:12}...${HEAD:0:12}"
-              fi
-            } > notes.md
-
-            if [ "$OLD" != "$HEAD" ]; then
-              git tag -f "$TAG" "$HEAD"
-              git push -f origin "refs/tags/$TAG"
-            fi
-            FLAGS=(--title "$TITLE" --notes-file notes.md)
-            if [ "$PRERELEASE" = "true" ]; then FLAGS+=(--prerelease); fi
-            gh release edit "$TAG" --repo "$REPO" "${FLAGS[@]}"
-            echo "Updated $TITLE"
-          else
-            # --------------------------------------------- create new one
-            PREV=$(git tag --list 'v*' --sort=-v:refname --merged "$HEAD" | grep -vx "$TAG" | head -1 || true)
-            if [ -n "$PREV" ]; then RANGE="$PREV..$HEAD"; else RANGE="$HEAD"; fi
-            {
-              changelog_block
-              echo
-              if [ -n "$PREV" ]; then
-                echo "## Changes since $PREV"
-              else
-                echo "## Changes"
-              fi
-              echo
-              commits "$RANGE"
-              echo
-              generated "$PREV"
-            } > notes.md
-
-            # Point the tag at the latest commit (also if it was made by hand).
-            git tag -f "$TAG" "$HEAD"
-            git push -f origin "refs/tags/$TAG"
-            FLAGS=(--title "$TITLE" --notes-file notes.md --verify-tag)
-            if [ "$DRAFT" = "true" ]; then FLAGS+=(--draft); fi
-            if [ "$PRERELEASE" = "true" ]; then FLAGS+=(--prerelease); fi
-            gh release create "$TAG" --repo "$REPO" "${FLAGS[@]}"
-            echo "Created $TITLE"
-          fi
-
-          echo "----- release notes -----"
-          cat notes.md
-          {
-            echo "### $TITLE"
-            echo
-            cat notes.md
-          } >> "$GITHUB_STEP_SUMMARY"
+          # Optional: set a repository variable SUPPORT_URL (Settings →
+          # Secrets and variables → Actions → Variables) to add a
+          # "Support development" link to the developer note.
+          SUPPORT_URL: ${{ vars.SUPPORT_URL }}
+        run: bash .github/scripts/release_notes.sh

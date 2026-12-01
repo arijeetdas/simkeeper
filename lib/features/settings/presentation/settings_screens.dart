@@ -229,6 +229,15 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.push('/backup'),
                 ),
                 ListTile(
+                  leading: const Icon(Icons.bookmarks_outlined),
+                  title: const Text('Plan presets'),
+                  subtitle: const Text(
+                    'Saved plans that fill recharges and bills in one tap',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/settings/plans'),
+                ),
+                ListTile(
                   leading: const Icon(Icons.cell_tower),
                   title: const Text('Providers and operators'),
                   subtitle: const Text('Add your own, hide unused ones'),

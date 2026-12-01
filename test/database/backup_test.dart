@@ -93,6 +93,25 @@ Future<Map<String, int>> counts(AppDatabase db) async => {
 };
 
 void main() {
+  group('backup files', () {
+    test('are named .simk', () {
+      final when = DateTime(2026, 12, 1, 14, 30);
+      expect(backupFileName(when), 'simkeeper-backup-20261201-1430.simk');
+      expect(
+        backupFileName(when, protected: true),
+        'simkeeper-backup-20261201-1430-protected.simk',
+      );
+    });
+
+    test('only .simk files are accepted for restore', () {
+      expect(isBackupFileName('simkeeper-backup-20261201-1430.simk'), isTrue);
+      expect(isBackupFileName('My Backup.SIMK'), isTrue);
+      expect(isBackupFileName('simkeeper-backup-20261129-1000.json'), isFalse);
+      expect(isBackupFileName('notes.txt'), isFalse);
+      expect(isBackupFileName('backup.simk.json'), isFalse);
+    });
+  });
+
   final codec = BackupCodec(kdfIterations: 10000); // fast for tests
   const settings = AppSettings(defaultCountryIso: 'GB', expiringSoonDays: 5);
 

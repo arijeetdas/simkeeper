@@ -16,6 +16,31 @@ people using the app.
   Handy section titles: ✨ New · 🎨 Improved · 🐛 Fixed · 🔒 Privacy & security · ⚠️ Heads-up
 -->
 
+## [1.1.0] - 2026-12-01
+
+### 🎁 What's in the box
+
+Fewer taps, sharper numbers and photos that look just right. Updating keeps all your data. 💾
+
+### ✨ New
+
+- 📋 **Plan presets:** save the plans you buy often (prepaid or postpaid, base price, calls, data, SMS and validity) and fill a recharge or bill in one tap. Only the dates are left for you! Find them in **Settings → Plan presets**.
+- 🧮 **GST in one switch:** add 18% GST to a preset's base price and see the total straight away. It's on by default for postpaid plans.
+- ✂️ **Crop profile photos:** pinch and drag to frame a face perfectly before it's saved, and adjust it again any time.
+- 💾 **`.simk` backups:** backups now have SIMKeeper's very own file type, so they're easy to spot in your files. Plan presets are backed up too.
+- 🔍 **See how estimates are worked out:** tap the monthly estimate to see what each connection adds, like *₹848 for 1 month* or *₹299 every 28 days*.
+
+### 🐛 Fixed
+
+- 🧾 **Monthly estimates add up:** a ₹848 monthly recharge now counts as ₹848 a month (not ₹878.37), and estimates are rounded to whole amounts.
+- 🖼️ **Profile photos everywhere:** a person's photo now shows on every screen, including as the payer on a connection.
+- 🔄 **"Port provider"** is the new, clearer name for recording a number port in a SIM's menu.
+- 📊 Expenses no longer overflows when the change from the previous period is shown on small screens.
+
+### ⚠️ Heads-up
+
+- 💾 Backups from 1.0.0 (`.json` files) can't be restored in 1.1.0. Make a fresh backup after updating; it will be saved as a `.simk` file.
+
 ## [1.0.0] - 2026-11-29
 
 ### 🎉 Hello, SIMKeeper!

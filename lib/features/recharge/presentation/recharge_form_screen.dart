@@ -16,6 +16,8 @@ import '../../../shared/providers/providers.dart';
 import '../../attachments/presentation/attachments_section.dart';
 import '../../connections/domain/connection_view.dart';
 import '../../countries/data/country_catalogue.dart';
+import '../../plans/domain/plan_pricing.dart';
+import '../../plans/presentation/plan_screens.dart';
 import '../domain/expiry_calculator.dart';
 
 /// Values to pre-fill the form with (from an SMS import).
@@ -520,6 +522,11 @@ class _RechargeFormScreenState extends ConsumerState<RechargeFormScreen> {
           ),
       ],
       children: [
+        PlanPresetNotice(
+          model: ServiceModel.prepaid,
+          providerId: v?.connection.providerId,
+          onPicked: _applyPreset,
+        ),
         FormSection(
           children: [
             if (v != null)
@@ -858,6 +865,27 @@ class _RechargeFormScreenState extends ConsumerState<RechargeFormScreen> {
         ),
       ],
     );
+  }
+
+  /// Fills everything except the dates from a saved plan.
+  void _applyPreset(PlanPreset p) {
+    setState(() {
+      _amount.text = minorToText(PlanPricing.totalOf(p));
+      _currency = p.currency;
+      _planType = p.planType;
+      _kind = p.validityKind;
+      if (p.validityValue != null) _validity.text = '${p.validityValue}';
+      // Working back from an expiry date needs days or months.
+      if (!_dated) _byExpiry = false;
+      _override = false;
+      _overrideDate = null;
+      _plan.text = p.name;
+      _planDesc.text = p.description ?? '';
+      _data.text = p.dataAllowance ?? '';
+      _calls.text = p.callingBenefits ?? '';
+      _sms.text = p.smsBenefits ?? '';
+    });
+    showSnack(context, 'Filled from ${p.name}. Check the dates and save.');
   }
 
   /// Voice-only and data-only SIMs default to the matching plan type.

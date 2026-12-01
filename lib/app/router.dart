@@ -13,6 +13,7 @@ import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/owners/presentation/owner_screens.dart';
 import '../features/payments/presentation/bill_form_screen.dart';
 import '../features/payments/presentation/payment_form_screen.dart';
+import '../features/plans/presentation/plan_screens.dart';
 import '../features/recharge/presentation/recharge_form_screen.dart';
 import '../features/reminders/presentation/reminder_screens.dart';
 import '../features/settings/presentation/settings_screens.dart';
@@ -213,6 +214,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         (s) => const NotificationSettingsScreen(),
       ),
       full('/settings/providers', (s) => const ProvidersScreen()),
+      full('/settings/plans', (s) => const PlanPresetsScreen()),
+      full(
+        '/plans/new',
+        (s) => PlanPresetFormScreen(
+          model: ServiceModel.values
+              .where((m) => m.name == s.uri.queryParameters['model'])
+              .firstOrNull,
+          providerId: s.uri.queryParameters['provider'],
+        ),
+      ),
+      full(
+        '/plans/:id/edit',
+        (s) => PlanPresetFormScreen(editId: s.pathParameters['id']),
+      ),
       full('/settings/archived', (s) => const ArchivedScreen()),
       full('/settings/privacy', (s) => const PrivacyScreen()),
       full('/settings/about', (s) => const AboutScreen()),

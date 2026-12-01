@@ -1,3 +1,5 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:simkeeper/features/plans/data/plan_preset_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -349,6 +351,73 @@ void main() {
     await settle(tester);
     expect(find.text('Expiry date (last valid day)'), findsOneWidget);
     expect(h.db, isNotNull);
+  });
+
+  testWidgets('a saved plan fills the recharge form except the dates', (
+    tester,
+  ) async {
+    final db = testDb();
+    final fx = Fx(db);
+    final id = await fx.sim('+919000000098');
+    await PlanPresetRepository(db).save(
+      PlanPresetsCompanion.insert(
+        id: '',
+        name: 'Jio 349 plan',
+        serviceModel: ServiceModel.prepaid,
+        basePrice: 34900,
+        providerId: const Value('in_jio'),
+        validityValue: const Value(28),
+        dataAllowance: const Value('2 GB/day'),
+        callingBenefits: const Value('Unlimited calls'),
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      ),
+    );
+    await pumpApp(tester, db: db);
+    GoRouter.of(tester.element(find.byTooltip('Connections')))
+        .push('/connection/$id/recharge/new');
+    await settle(tester);
+    await tester.tap(find.text('Use a saved plan'));
+    await settle(tester);
+    await tester.tap(find.text('Jio 349 plan'));
+    await settle(tester);
+    String field(String label) => tester
+        .widget<TextFormField>(find.widgetWithText(TextFormField, label))
+        .controller!
+        .text;
+    expect(field('Amount'), '349');
+    expect(field('Number of days'), '28');
+    expect(field('Plan name (optional)'), 'Jio 349 plan');
+    expect(field('Data'), '2 GB/day');
+    expect(field('Calls'), 'Unlimited calls');
+    // Dates are left alone: today is still the recharge date.
+    expect(find.text(Fmt.date(LocalDate.today())), findsOneWidget);
+  });
+
+  testWidgets('plan presets add GST by default only for postpaid', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final router = GoRouter.of(tester.element(find.byTooltip('Connections')));
+    router.push('/plans/new?model=billing');
+    await settle(tester);
+    Switch gst() => tester.widget<Switch>(
+      find.descendant(
+        of: find.widgetWithText(SwitchListTile, 'Add 18% GST on top'),
+        matching: find.byType(Switch),
+      ),
+    );
+    expect(gst().value, isTrue);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Base price'),
+      '599',
+    );
+    await settle(tester, 5);
+    // ₹599 + 18% = ₹706.82
+    expect(find.textContaining('706.82'), findsOneWidget);
+    await tester.tap(find.text('Prepaid'));
+    await settle(tester, 5);
+    expect(gst().value, isFalse);
   });
 
   testWidgets('settings toggles persist', (tester) async {

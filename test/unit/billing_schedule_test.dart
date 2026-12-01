@@ -64,8 +64,8 @@ void main() {
       );
       expect(monthlyEquivalent(99900, monthly.averageCycleDays), 99900);
       expect(monthlyEquivalent(1198800, yearly.averageCycleDays), 99900);
-      // 28-day prepaid pack ≈ 1.087 months
-      expect(monthlyEquivalent(29900, 28), 32502);
+      // 28-day prepaid pack ≈ 1.087 months, rounded to whole rupees
+      expect(monthlyEquivalent(29900, 28), 32500);
     });
   });
 

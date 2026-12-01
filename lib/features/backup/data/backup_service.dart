@@ -67,6 +67,7 @@ class BackupService {
       'customReminders': j(await db.select(db.customReminders).get()),
       'timelineEvents': j(await db.select(db.timelineEvents).get()),
       'attachments': j(await db.select(db.attachments).get()),
+      'planPresets': j(await db.select(db.planPresets).get()),
     };
   }
 
@@ -459,6 +460,25 @@ class BackupService {
         report._ins('attachments');
       }
 
+      // Plan presets: added unless one with the same id is already here;
+      // an operator missing on this phone becomes "any operator".
+      final presetIds = await ids(db.planPresets, (x) => x.id);
+      for (final pp in p.planPresets) {
+        if (!presetIds.add(pp.id)) {
+          report._skip('planPresets');
+          continue;
+        }
+        final provider = pp.providerId;
+        await db
+            .into(db.planPresets)
+            .insert(
+              provider != null && !providerRows.containsKey(provider)
+                  ? pp.copyWith(providerId: const Value(null))
+                  : pp,
+            );
+        report._ins('planPresets');
+      }
+
       await db
           .into(db.timelineEvents)
           .insert(
@@ -508,6 +528,7 @@ class BackupService {
   }
 
   Future<void> _wipe() async {
+    await db.delete(db.planPresets).go();
     await db.delete(db.attachments).go();
     await db.delete(db.timelineEvents).go();
     await db.delete(db.customReminders).go();
@@ -570,6 +591,7 @@ class BackupService {
       customReminders: rows('customReminders', CustomReminder.fromJson),
       events: rows('timelineEvents', TimelineEvent.fromJson),
       attachments: rows('attachments', Attachment.fromJson),
+      planPresets: rows('planPresets', PlanPreset.fromJson),
     );
   }
 }
@@ -590,6 +612,7 @@ class _Parsed {
     required this.customReminders,
     required this.events,
     required this.attachments,
+    required this.planPresets,
   });
 
   final List<Owner> owners;
@@ -606,4 +629,5 @@ class _Parsed {
   final List<CustomReminder> customReminders;
   final List<TimelineEvent> events;
   final List<Attachment> attachments;
+  final List<PlanPreset> planPresets;
 }

@@ -52,11 +52,17 @@ class BillingSchedule {
       : cycle.months * 30.436875;
 }
 
-/// Converts a recurring amount to an estimated monthly cost.
+/// Converts a recurring amount to an estimated monthly cost over an average
+/// month (30.44 days), rounded to whole currency units: an estimate, not a
+/// price. A 28-day pack therefore costs about 8.7% more per month than its
+/// price, because it is bought 13 times a year.
 int monthlyEquivalent(int amountMinor, double cycleDays) {
   if (cycleDays <= 0) return 0;
-  return (amountMinor * 30.436875 / cycleDays).round();
+  return roundToMajor(amountMinor * 30.436875 / cycleDays);
 }
+
+/// [minor] rounded to whole currency units (still in minor units).
+int roundToMajor(num minor) => (minor / 100).round() * 100;
 
 /// Bill state derived from its amount, due date and the payments recorded
 /// against it.

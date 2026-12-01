@@ -11681,6 +11681,1083 @@ class SmsImportsCompanion extends UpdateCompanion<SmsImport> {
   }
 }
 
+class $PlanPresetsTable extends PlanPresets
+    with TableInfo<$PlanPresetsTable, PlanPreset> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanPresetsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 80,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ServiceModel, String>
+  serviceModel = GeneratedColumn<String>(
+    'service_model',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<ServiceModel>($PlanPresetsTable.$converterserviceModel);
+  static const VerificationMeta _providerIdMeta = const VerificationMeta(
+    'providerId',
+  );
+  @override
+  late final GeneratedColumn<String> providerId = GeneratedColumn<String>(
+    'provider_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES providers (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _basePriceMeta = const VerificationMeta(
+    'basePrice',
+  );
+  @override
+  late final GeneratedColumn<int> basePrice = GeneratedColumn<int>(
+    'base_price',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(basePrice).isBiggerOrEqualValue(0),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('INR'),
+  );
+  static const VerificationMeta _addGstMeta = const VerificationMeta('addGst');
+  @override
+  late final GeneratedColumn<bool> addGst = GeneratedColumn<bool>(
+    'add_gst',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("add_gst" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _gstPercentMeta = const VerificationMeta(
+    'gstPercent',
+  );
+  @override
+  late final GeneratedColumn<int> gstPercent = GeneratedColumn<int>(
+    'gst_percent',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(18),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<RechargePlanType, String>
+  planType = GeneratedColumn<String>(
+    'plan_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: Constant(RechargePlanType.combo.name),
+  ).withConverter<RechargePlanType>($PlanPresetsTable.$converterplanType);
+  @override
+  late final GeneratedColumnWithTypeConverter<ValidityKind, String>
+  validityKind = GeneratedColumn<String>(
+    'validity_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: Constant(ValidityKind.days.name),
+  ).withConverter<ValidityKind>($PlanPresetsTable.$convertervalidityKind);
+  static const VerificationMeta _validityValueMeta = const VerificationMeta(
+    'validityValue',
+  );
+  @override
+  late final GeneratedColumn<int> validityValue = GeneratedColumn<int>(
+    'validity_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<BillingCycle, String>
+  billingCycle = GeneratedColumn<String>(
+    'billing_cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: Constant(BillingCycle.monthly.name),
+  ).withConverter<BillingCycle>($PlanPresetsTable.$converterbillingCycle);
+  static const VerificationMeta _dataAllowanceMeta = const VerificationMeta(
+    'dataAllowance',
+  );
+  @override
+  late final GeneratedColumn<String> dataAllowance = GeneratedColumn<String>(
+    'data_allowance',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _callingBenefitsMeta = const VerificationMeta(
+    'callingBenefits',
+  );
+  @override
+  late final GeneratedColumn<String> callingBenefits = GeneratedColumn<String>(
+    'calling_benefits',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _smsBenefitsMeta = const VerificationMeta(
+    'smsBenefits',
+  );
+  @override
+  late final GeneratedColumn<String> smsBenefits = GeneratedColumn<String>(
+    'sms_benefits',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    serviceModel,
+    providerId,
+    basePrice,
+    currency,
+    addGst,
+    gstPercent,
+    planType,
+    validityKind,
+    validityValue,
+    billingCycle,
+    dataAllowance,
+    callingBenefits,
+    smsBenefits,
+    description,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_presets';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanPreset> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('provider_id')) {
+      context.handle(
+        _providerIdMeta,
+        providerId.isAcceptableOrUnknown(data['provider_id']!, _providerIdMeta),
+      );
+    }
+    if (data.containsKey('base_price')) {
+      context.handle(
+        _basePriceMeta,
+        basePrice.isAcceptableOrUnknown(data['base_price']!, _basePriceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_basePriceMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    if (data.containsKey('add_gst')) {
+      context.handle(
+        _addGstMeta,
+        addGst.isAcceptableOrUnknown(data['add_gst']!, _addGstMeta),
+      );
+    }
+    if (data.containsKey('gst_percent')) {
+      context.handle(
+        _gstPercentMeta,
+        gstPercent.isAcceptableOrUnknown(data['gst_percent']!, _gstPercentMeta),
+      );
+    }
+    if (data.containsKey('validity_value')) {
+      context.handle(
+        _validityValueMeta,
+        validityValue.isAcceptableOrUnknown(
+          data['validity_value']!,
+          _validityValueMeta,
+        ),
+      );
+    }
+    if (data.containsKey('data_allowance')) {
+      context.handle(
+        _dataAllowanceMeta,
+        dataAllowance.isAcceptableOrUnknown(
+          data['data_allowance']!,
+          _dataAllowanceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('calling_benefits')) {
+      context.handle(
+        _callingBenefitsMeta,
+        callingBenefits.isAcceptableOrUnknown(
+          data['calling_benefits']!,
+          _callingBenefitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sms_benefits')) {
+      context.handle(
+        _smsBenefitsMeta,
+        smsBenefits.isAcceptableOrUnknown(
+          data['sms_benefits']!,
+          _smsBenefitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanPreset map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanPreset(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      serviceModel: $PlanPresetsTable.$converterserviceModel.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}service_model'],
+        )!,
+      ),
+      providerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}provider_id'],
+      ),
+      basePrice: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_price'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      addGst: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}add_gst'],
+      )!,
+      gstPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gst_percent'],
+      )!,
+      planType: $PlanPresetsTable.$converterplanType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}plan_type'],
+        )!,
+      ),
+      validityKind: $PlanPresetsTable.$convertervalidityKind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}validity_kind'],
+        )!,
+      ),
+      validityValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}validity_value'],
+      ),
+      billingCycle: $PlanPresetsTable.$converterbillingCycle.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}billing_cycle'],
+        )!,
+      ),
+      dataAllowance: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data_allowance'],
+      ),
+      callingBenefits: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}calling_benefits'],
+      ),
+      smsBenefits: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sms_benefits'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanPresetsTable createAlias(String alias) {
+    return $PlanPresetsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ServiceModel, String, String>
+  $converterserviceModel = const EnumNameConverter<ServiceModel>(
+    ServiceModel.values,
+  );
+  static JsonTypeConverter2<RechargePlanType, String, String>
+  $converterplanType = const EnumNameConverter<RechargePlanType>(
+    RechargePlanType.values,
+  );
+  static JsonTypeConverter2<ValidityKind, String, String>
+  $convertervalidityKind = const EnumNameConverter<ValidityKind>(
+    ValidityKind.values,
+  );
+  static JsonTypeConverter2<BillingCycle, String, String>
+  $converterbillingCycle = const EnumNameConverter<BillingCycle>(
+    BillingCycle.values,
+  );
+}
+
+class PlanPreset extends DataClass implements Insertable<PlanPreset> {
+  final String id;
+  final String name;
+
+  /// prepaid (recharges) or billing (postpaid bills).
+  final ServiceModel serviceModel;
+
+  /// Operator the plan belongs to; null = any operator.
+  final String? providerId;
+
+  /// Price before tax, in minor units.
+  final int basePrice;
+  final String currency;
+
+  /// Add GST on top of [basePrice].
+  final bool addGst;
+  final int gstPercent;
+  final RechargePlanType planType;
+
+  /// Prepaid validity.
+  final ValidityKind validityKind;
+  final int? validityValue;
+
+  /// Postpaid billing cycle.
+  final BillingCycle billingCycle;
+  final String? dataAllowance;
+  final String? callingBenefits;
+  final String? smsBenefits;
+  final String? description;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const PlanPreset({
+    required this.id,
+    required this.name,
+    required this.serviceModel,
+    this.providerId,
+    required this.basePrice,
+    required this.currency,
+    required this.addGst,
+    required this.gstPercent,
+    required this.planType,
+    required this.validityKind,
+    this.validityValue,
+    required this.billingCycle,
+    this.dataAllowance,
+    this.callingBenefits,
+    this.smsBenefits,
+    this.description,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    {
+      map['service_model'] = Variable<String>(
+        $PlanPresetsTable.$converterserviceModel.toSql(serviceModel),
+      );
+    }
+    if (!nullToAbsent || providerId != null) {
+      map['provider_id'] = Variable<String>(providerId);
+    }
+    map['base_price'] = Variable<int>(basePrice);
+    map['currency'] = Variable<String>(currency);
+    map['add_gst'] = Variable<bool>(addGst);
+    map['gst_percent'] = Variable<int>(gstPercent);
+    {
+      map['plan_type'] = Variable<String>(
+        $PlanPresetsTable.$converterplanType.toSql(planType),
+      );
+    }
+    {
+      map['validity_kind'] = Variable<String>(
+        $PlanPresetsTable.$convertervalidityKind.toSql(validityKind),
+      );
+    }
+    if (!nullToAbsent || validityValue != null) {
+      map['validity_value'] = Variable<int>(validityValue);
+    }
+    {
+      map['billing_cycle'] = Variable<String>(
+        $PlanPresetsTable.$converterbillingCycle.toSql(billingCycle),
+      );
+    }
+    if (!nullToAbsent || dataAllowance != null) {
+      map['data_allowance'] = Variable<String>(dataAllowance);
+    }
+    if (!nullToAbsent || callingBenefits != null) {
+      map['calling_benefits'] = Variable<String>(callingBenefits);
+    }
+    if (!nullToAbsent || smsBenefits != null) {
+      map['sms_benefits'] = Variable<String>(smsBenefits);
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  PlanPresetsCompanion toCompanion(bool nullToAbsent) {
+    return PlanPresetsCompanion(
+      id: Value(id),
+      name: Value(name),
+      serviceModel: Value(serviceModel),
+      providerId: providerId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(providerId),
+      basePrice: Value(basePrice),
+      currency: Value(currency),
+      addGst: Value(addGst),
+      gstPercent: Value(gstPercent),
+      planType: Value(planType),
+      validityKind: Value(validityKind),
+      validityValue: validityValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(validityValue),
+      billingCycle: Value(billingCycle),
+      dataAllowance: dataAllowance == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dataAllowance),
+      callingBenefits: callingBenefits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(callingBenefits),
+      smsBenefits: smsBenefits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(smsBenefits),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PlanPreset.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanPreset(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      serviceModel: $PlanPresetsTable.$converterserviceModel.fromJson(
+        serializer.fromJson<String>(json['serviceModel']),
+      ),
+      providerId: serializer.fromJson<String?>(json['providerId']),
+      basePrice: serializer.fromJson<int>(json['basePrice']),
+      currency: serializer.fromJson<String>(json['currency']),
+      addGst: serializer.fromJson<bool>(json['addGst']),
+      gstPercent: serializer.fromJson<int>(json['gstPercent']),
+      planType: $PlanPresetsTable.$converterplanType.fromJson(
+        serializer.fromJson<String>(json['planType']),
+      ),
+      validityKind: $PlanPresetsTable.$convertervalidityKind.fromJson(
+        serializer.fromJson<String>(json['validityKind']),
+      ),
+      validityValue: serializer.fromJson<int?>(json['validityValue']),
+      billingCycle: $PlanPresetsTable.$converterbillingCycle.fromJson(
+        serializer.fromJson<String>(json['billingCycle']),
+      ),
+      dataAllowance: serializer.fromJson<String?>(json['dataAllowance']),
+      callingBenefits: serializer.fromJson<String?>(json['callingBenefits']),
+      smsBenefits: serializer.fromJson<String?>(json['smsBenefits']),
+      description: serializer.fromJson<String?>(json['description']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'serviceModel': serializer.toJson<String>(
+        $PlanPresetsTable.$converterserviceModel.toJson(serviceModel),
+      ),
+      'providerId': serializer.toJson<String?>(providerId),
+      'basePrice': serializer.toJson<int>(basePrice),
+      'currency': serializer.toJson<String>(currency),
+      'addGst': serializer.toJson<bool>(addGst),
+      'gstPercent': serializer.toJson<int>(gstPercent),
+      'planType': serializer.toJson<String>(
+        $PlanPresetsTable.$converterplanType.toJson(planType),
+      ),
+      'validityKind': serializer.toJson<String>(
+        $PlanPresetsTable.$convertervalidityKind.toJson(validityKind),
+      ),
+      'validityValue': serializer.toJson<int?>(validityValue),
+      'billingCycle': serializer.toJson<String>(
+        $PlanPresetsTable.$converterbillingCycle.toJson(billingCycle),
+      ),
+      'dataAllowance': serializer.toJson<String?>(dataAllowance),
+      'callingBenefits': serializer.toJson<String?>(callingBenefits),
+      'smsBenefits': serializer.toJson<String?>(smsBenefits),
+      'description': serializer.toJson<String?>(description),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  PlanPreset copyWith({
+    String? id,
+    String? name,
+    ServiceModel? serviceModel,
+    Value<String?> providerId = const Value.absent(),
+    int? basePrice,
+    String? currency,
+    bool? addGst,
+    int? gstPercent,
+    RechargePlanType? planType,
+    ValidityKind? validityKind,
+    Value<int?> validityValue = const Value.absent(),
+    BillingCycle? billingCycle,
+    Value<String?> dataAllowance = const Value.absent(),
+    Value<String?> callingBenefits = const Value.absent(),
+    Value<String?> smsBenefits = const Value.absent(),
+    Value<String?> description = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => PlanPreset(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    serviceModel: serviceModel ?? this.serviceModel,
+    providerId: providerId.present ? providerId.value : this.providerId,
+    basePrice: basePrice ?? this.basePrice,
+    currency: currency ?? this.currency,
+    addGst: addGst ?? this.addGst,
+    gstPercent: gstPercent ?? this.gstPercent,
+    planType: planType ?? this.planType,
+    validityKind: validityKind ?? this.validityKind,
+    validityValue: validityValue.present
+        ? validityValue.value
+        : this.validityValue,
+    billingCycle: billingCycle ?? this.billingCycle,
+    dataAllowance: dataAllowance.present
+        ? dataAllowance.value
+        : this.dataAllowance,
+    callingBenefits: callingBenefits.present
+        ? callingBenefits.value
+        : this.callingBenefits,
+    smsBenefits: smsBenefits.present ? smsBenefits.value : this.smsBenefits,
+    description: description.present ? description.value : this.description,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PlanPreset copyWithCompanion(PlanPresetsCompanion data) {
+    return PlanPreset(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      serviceModel: data.serviceModel.present
+          ? data.serviceModel.value
+          : this.serviceModel,
+      providerId: data.providerId.present
+          ? data.providerId.value
+          : this.providerId,
+      basePrice: data.basePrice.present ? data.basePrice.value : this.basePrice,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      addGst: data.addGst.present ? data.addGst.value : this.addGst,
+      gstPercent: data.gstPercent.present
+          ? data.gstPercent.value
+          : this.gstPercent,
+      planType: data.planType.present ? data.planType.value : this.planType,
+      validityKind: data.validityKind.present
+          ? data.validityKind.value
+          : this.validityKind,
+      validityValue: data.validityValue.present
+          ? data.validityValue.value
+          : this.validityValue,
+      billingCycle: data.billingCycle.present
+          ? data.billingCycle.value
+          : this.billingCycle,
+      dataAllowance: data.dataAllowance.present
+          ? data.dataAllowance.value
+          : this.dataAllowance,
+      callingBenefits: data.callingBenefits.present
+          ? data.callingBenefits.value
+          : this.callingBenefits,
+      smsBenefits: data.smsBenefits.present
+          ? data.smsBenefits.value
+          : this.smsBenefits,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanPreset(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('serviceModel: $serviceModel, ')
+          ..write('providerId: $providerId, ')
+          ..write('basePrice: $basePrice, ')
+          ..write('currency: $currency, ')
+          ..write('addGst: $addGst, ')
+          ..write('gstPercent: $gstPercent, ')
+          ..write('planType: $planType, ')
+          ..write('validityKind: $validityKind, ')
+          ..write('validityValue: $validityValue, ')
+          ..write('billingCycle: $billingCycle, ')
+          ..write('dataAllowance: $dataAllowance, ')
+          ..write('callingBenefits: $callingBenefits, ')
+          ..write('smsBenefits: $smsBenefits, ')
+          ..write('description: $description, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    serviceModel,
+    providerId,
+    basePrice,
+    currency,
+    addGst,
+    gstPercent,
+    planType,
+    validityKind,
+    validityValue,
+    billingCycle,
+    dataAllowance,
+    callingBenefits,
+    smsBenefits,
+    description,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanPreset &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.serviceModel == this.serviceModel &&
+          other.providerId == this.providerId &&
+          other.basePrice == this.basePrice &&
+          other.currency == this.currency &&
+          other.addGst == this.addGst &&
+          other.gstPercent == this.gstPercent &&
+          other.planType == this.planType &&
+          other.validityKind == this.validityKind &&
+          other.validityValue == this.validityValue &&
+          other.billingCycle == this.billingCycle &&
+          other.dataAllowance == this.dataAllowance &&
+          other.callingBenefits == this.callingBenefits &&
+          other.smsBenefits == this.smsBenefits &&
+          other.description == this.description &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PlanPresetsCompanion extends UpdateCompanion<PlanPreset> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<ServiceModel> serviceModel;
+  final Value<String?> providerId;
+  final Value<int> basePrice;
+  final Value<String> currency;
+  final Value<bool> addGst;
+  final Value<int> gstPercent;
+  final Value<RechargePlanType> planType;
+  final Value<ValidityKind> validityKind;
+  final Value<int?> validityValue;
+  final Value<BillingCycle> billingCycle;
+  final Value<String?> dataAllowance;
+  final Value<String?> callingBenefits;
+  final Value<String?> smsBenefits;
+  final Value<String?> description;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const PlanPresetsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.serviceModel = const Value.absent(),
+    this.providerId = const Value.absent(),
+    this.basePrice = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.addGst = const Value.absent(),
+    this.gstPercent = const Value.absent(),
+    this.planType = const Value.absent(),
+    this.validityKind = const Value.absent(),
+    this.validityValue = const Value.absent(),
+    this.billingCycle = const Value.absent(),
+    this.dataAllowance = const Value.absent(),
+    this.callingBenefits = const Value.absent(),
+    this.smsBenefits = const Value.absent(),
+    this.description = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanPresetsCompanion.insert({
+    required String id,
+    required String name,
+    required ServiceModel serviceModel,
+    this.providerId = const Value.absent(),
+    required int basePrice,
+    this.currency = const Value.absent(),
+    this.addGst = const Value.absent(),
+    this.gstPercent = const Value.absent(),
+    this.planType = const Value.absent(),
+    this.validityKind = const Value.absent(),
+    this.validityValue = const Value.absent(),
+    this.billingCycle = const Value.absent(),
+    this.dataAllowance = const Value.absent(),
+    this.callingBenefits = const Value.absent(),
+    this.smsBenefits = const Value.absent(),
+    this.description = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       serviceModel = Value(serviceModel),
+       basePrice = Value(basePrice),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PlanPreset> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? serviceModel,
+    Expression<String>? providerId,
+    Expression<int>? basePrice,
+    Expression<String>? currency,
+    Expression<bool>? addGst,
+    Expression<int>? gstPercent,
+    Expression<String>? planType,
+    Expression<String>? validityKind,
+    Expression<int>? validityValue,
+    Expression<String>? billingCycle,
+    Expression<String>? dataAllowance,
+    Expression<String>? callingBenefits,
+    Expression<String>? smsBenefits,
+    Expression<String>? description,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (serviceModel != null) 'service_model': serviceModel,
+      if (providerId != null) 'provider_id': providerId,
+      if (basePrice != null) 'base_price': basePrice,
+      if (currency != null) 'currency': currency,
+      if (addGst != null) 'add_gst': addGst,
+      if (gstPercent != null) 'gst_percent': gstPercent,
+      if (planType != null) 'plan_type': planType,
+      if (validityKind != null) 'validity_kind': validityKind,
+      if (validityValue != null) 'validity_value': validityValue,
+      if (billingCycle != null) 'billing_cycle': billingCycle,
+      if (dataAllowance != null) 'data_allowance': dataAllowance,
+      if (callingBenefits != null) 'calling_benefits': callingBenefits,
+      if (smsBenefits != null) 'sms_benefits': smsBenefits,
+      if (description != null) 'description': description,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanPresetsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<ServiceModel>? serviceModel,
+    Value<String?>? providerId,
+    Value<int>? basePrice,
+    Value<String>? currency,
+    Value<bool>? addGst,
+    Value<int>? gstPercent,
+    Value<RechargePlanType>? planType,
+    Value<ValidityKind>? validityKind,
+    Value<int?>? validityValue,
+    Value<BillingCycle>? billingCycle,
+    Value<String?>? dataAllowance,
+    Value<String?>? callingBenefits,
+    Value<String?>? smsBenefits,
+    Value<String?>? description,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return PlanPresetsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      serviceModel: serviceModel ?? this.serviceModel,
+      providerId: providerId ?? this.providerId,
+      basePrice: basePrice ?? this.basePrice,
+      currency: currency ?? this.currency,
+      addGst: addGst ?? this.addGst,
+      gstPercent: gstPercent ?? this.gstPercent,
+      planType: planType ?? this.planType,
+      validityKind: validityKind ?? this.validityKind,
+      validityValue: validityValue ?? this.validityValue,
+      billingCycle: billingCycle ?? this.billingCycle,
+      dataAllowance: dataAllowance ?? this.dataAllowance,
+      callingBenefits: callingBenefits ?? this.callingBenefits,
+      smsBenefits: smsBenefits ?? this.smsBenefits,
+      description: description ?? this.description,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (serviceModel.present) {
+      map['service_model'] = Variable<String>(
+        $PlanPresetsTable.$converterserviceModel.toSql(serviceModel.value),
+      );
+    }
+    if (providerId.present) {
+      map['provider_id'] = Variable<String>(providerId.value);
+    }
+    if (basePrice.present) {
+      map['base_price'] = Variable<int>(basePrice.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (addGst.present) {
+      map['add_gst'] = Variable<bool>(addGst.value);
+    }
+    if (gstPercent.present) {
+      map['gst_percent'] = Variable<int>(gstPercent.value);
+    }
+    if (planType.present) {
+      map['plan_type'] = Variable<String>(
+        $PlanPresetsTable.$converterplanType.toSql(planType.value),
+      );
+    }
+    if (validityKind.present) {
+      map['validity_kind'] = Variable<String>(
+        $PlanPresetsTable.$convertervalidityKind.toSql(validityKind.value),
+      );
+    }
+    if (validityValue.present) {
+      map['validity_value'] = Variable<int>(validityValue.value);
+    }
+    if (billingCycle.present) {
+      map['billing_cycle'] = Variable<String>(
+        $PlanPresetsTable.$converterbillingCycle.toSql(billingCycle.value),
+      );
+    }
+    if (dataAllowance.present) {
+      map['data_allowance'] = Variable<String>(dataAllowance.value);
+    }
+    if (callingBenefits.present) {
+      map['calling_benefits'] = Variable<String>(callingBenefits.value);
+    }
+    if (smsBenefits.present) {
+      map['sms_benefits'] = Variable<String>(smsBenefits.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanPresetsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('serviceModel: $serviceModel, ')
+          ..write('providerId: $providerId, ')
+          ..write('basePrice: $basePrice, ')
+          ..write('currency: $currency, ')
+          ..write('addGst: $addGst, ')
+          ..write('gstPercent: $gstPercent, ')
+          ..write('planType: $planType, ')
+          ..write('validityKind: $validityKind, ')
+          ..write('validityValue: $validityValue, ')
+          ..write('billingCycle: $billingCycle, ')
+          ..write('dataAllowance: $dataAllowance, ')
+          ..write('callingBenefits: $callingBenefits, ')
+          ..write('smsBenefits: $smsBenefits, ')
+          ..write('description: $description, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11701,6 +12778,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TimelineEventsTable timelineEvents = $TimelineEventsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $SmsImportsTable smsImports = $SmsImportsTable(this);
+  late final $PlanPresetsTable planPresets = $PlanPresetsTable(this);
   late final Index idxConnOwner = Index(
     'idx_conn_owner',
     'CREATE INDEX idx_conn_owner ON connections (owner_id)',
@@ -11793,6 +12871,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     timelineEvents,
     attachments,
     smsImports,
+    planPresets,
     idxConnOwner,
     idxConnPayer,
     idxConnDevice,
@@ -11911,6 +12990,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('sms_imports', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'providers',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('plan_presets', kind: UpdateKind.update)],
     ),
   ]);
 }
@@ -12942,6 +14028,24 @@ final class $$ProvidersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PlanPresetsTable, List<PlanPreset>>
+  _planPresetsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.planPresets,
+    aliasName: 'providers__id__plan_presets__provider_id',
+  );
+
+  $$PlanPresetsTableProcessedTableManager get planPresetsRefs {
+    final manager = $$PlanPresetsTableTableManager(
+      $_db,
+      $_db.planPresets,
+    ).filter((f) => f.providerId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_planPresetsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProvidersTableFilterComposer
@@ -13014,6 +14118,31 @@ class $$ProvidersTableFilterComposer
           }) => $$ConnectionsTableFilterComposer(
             $db: $db,
             $table: $db.connections,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> planPresetsRefs(
+    Expression<bool> Function($$PlanPresetsTableFilterComposer f) f,
+  ) {
+    final $$PlanPresetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planPresets,
+      getReferencedColumn: (t) => t.providerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanPresetsTableFilterComposer(
+            $db: $db,
+            $table: $db.planPresets,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -13149,6 +14278,31 @@ class $$ProvidersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> planPresetsRefs<T extends Object>(
+    Expression<T> Function($$PlanPresetsTableAnnotationComposer a) f,
+  ) {
+    final $$PlanPresetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.planPresets,
+      getReferencedColumn: (t) => t.providerId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlanPresetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.planPresets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProvidersTableTableManager
@@ -13164,7 +14318,7 @@ class $$ProvidersTableTableManager
           $$ProvidersTableUpdateCompanionBuilder,
           (TelecomProvider, $$ProvidersTableReferences),
           TelecomProvider,
-          PrefetchHooks Function({bool connectionsRefs})
+          PrefetchHooks Function({bool connectionsRefs, bool planPresetsRefs})
         > {
   $$ProvidersTableTableManager(_$AppDatabase db, $ProvidersTable table)
     : super(
@@ -13233,37 +14387,61 @@ class $$ProvidersTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({connectionsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (connectionsRefs) db.connections],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (connectionsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      TelecomProvider,
-                      $ProvidersTable,
-                      Connection,
-                      $ConnectionsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$ProvidersTableReferences
-                          ._connectionsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$ProvidersTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).connectionsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'provider_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({connectionsRefs = false, planPresetsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (connectionsRefs) db.connections,
+                    if (planPresetsRefs) db.planPresets,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (connectionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          TelecomProvider,
+                          $ProvidersTable,
+                          Connection,
+                          $ConnectionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProvidersTableReferences
+                              ._connectionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProvidersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).connectionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'provider_id',
+                          typedResults: items,
+                        ),
+                      if (planPresetsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          TelecomProvider,
+                          $ProvidersTable,
+                          PlanPreset,
+                          $PlanPresetsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProvidersTableReferences
+                              ._planPresetsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProvidersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).planPresetsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'provider_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -13280,7 +14458,7 @@ typedef $$ProvidersTableProcessedTableManager =
       $$ProvidersTableUpdateCompanionBuilder,
       (TelecomProvider, $$ProvidersTableReferences),
       TelecomProvider,
-      PrefetchHooks Function({bool connectionsRefs})
+      PrefetchHooks Function({bool connectionsRefs, bool planPresetsRefs})
     >;
 typedef $$ConnectionsTableCreateCompanionBuilder =
     ConnectionsCompanion Function({
@@ -20830,6 +22008,593 @@ typedef $$SmsImportsTableProcessedTableManager =
       SmsImport,
       PrefetchHooks Function({bool matchedConnectionId, bool rechargeId})
     >;
+typedef $$PlanPresetsTableCreateCompanionBuilder =
+    PlanPresetsCompanion Function({
+      required String id,
+      required String name,
+      required ServiceModel serviceModel,
+      Value<String?> providerId,
+      required int basePrice,
+      Value<String> currency,
+      Value<bool> addGst,
+      Value<int> gstPercent,
+      Value<RechargePlanType> planType,
+      Value<ValidityKind> validityKind,
+      Value<int?> validityValue,
+      Value<BillingCycle> billingCycle,
+      Value<String?> dataAllowance,
+      Value<String?> callingBenefits,
+      Value<String?> smsBenefits,
+      Value<String?> description,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$PlanPresetsTableUpdateCompanionBuilder =
+    PlanPresetsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<ServiceModel> serviceModel,
+      Value<String?> providerId,
+      Value<int> basePrice,
+      Value<String> currency,
+      Value<bool> addGst,
+      Value<int> gstPercent,
+      Value<RechargePlanType> planType,
+      Value<ValidityKind> validityKind,
+      Value<int?> validityValue,
+      Value<BillingCycle> billingCycle,
+      Value<String?> dataAllowance,
+      Value<String?> callingBenefits,
+      Value<String?> smsBenefits,
+      Value<String?> description,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$PlanPresetsTableReferences
+    extends BaseReferences<_$AppDatabase, $PlanPresetsTable, PlanPreset> {
+  $$PlanPresetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ProvidersTable _providerIdTable(_$AppDatabase db) =>
+      db.providers.createAlias('plan_presets__provider_id__providers__id');
+
+  $$ProvidersTableProcessedTableManager? get providerId {
+    final $_column = $_itemColumn<String>('provider_id');
+    if ($_column == null) return null;
+    final manager = $$ProvidersTableTableManager(
+      $_db,
+      $_db.providers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_providerIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PlanPresetsTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanPresetsTable> {
+  $$PlanPresetsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ServiceModel, ServiceModel, String>
+  get serviceModel => $composableBuilder(
+    column: $table.serviceModel,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get basePrice => $composableBuilder(
+    column: $table.basePrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get addGst => $composableBuilder(
+    column: $table.addGst,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gstPercent => $composableBuilder(
+    column: $table.gstPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<RechargePlanType, RechargePlanType, String>
+  get planType => $composableBuilder(
+    column: $table.planType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ValidityKind, ValidityKind, String>
+  get validityKind => $composableBuilder(
+    column: $table.validityKind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get validityValue => $composableBuilder(
+    column: $table.validityValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<BillingCycle, BillingCycle, String>
+  get billingCycle => $composableBuilder(
+    column: $table.billingCycle,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get dataAllowance => $composableBuilder(
+    column: $table.dataAllowance,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get callingBenefits => $composableBuilder(
+    column: $table.callingBenefits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get smsBenefits => $composableBuilder(
+    column: $table.smsBenefits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProvidersTableFilterComposer get providerId {
+    final $$ProvidersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.providerId,
+      referencedTable: $db.providers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProvidersTableFilterComposer(
+            $db: $db,
+            $table: $db.providers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanPresetsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanPresetsTable> {
+  $$PlanPresetsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serviceModel => $composableBuilder(
+    column: $table.serviceModel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get basePrice => $composableBuilder(
+    column: $table.basePrice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get addGst => $composableBuilder(
+    column: $table.addGst,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gstPercent => $composableBuilder(
+    column: $table.gstPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planType => $composableBuilder(
+    column: $table.planType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get validityKind => $composableBuilder(
+    column: $table.validityKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get validityValue => $composableBuilder(
+    column: $table.validityValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get billingCycle => $composableBuilder(
+    column: $table.billingCycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dataAllowance => $composableBuilder(
+    column: $table.dataAllowance,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get callingBenefits => $composableBuilder(
+    column: $table.callingBenefits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get smsBenefits => $composableBuilder(
+    column: $table.smsBenefits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProvidersTableOrderingComposer get providerId {
+    final $$ProvidersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.providerId,
+      referencedTable: $db.providers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProvidersTableOrderingComposer(
+            $db: $db,
+            $table: $db.providers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanPresetsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanPresetsTable> {
+  $$PlanPresetsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ServiceModel, String> get serviceModel =>
+      $composableBuilder(
+        column: $table.serviceModel,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get basePrice =>
+      $composableBuilder(column: $table.basePrice, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<bool> get addGst =>
+      $composableBuilder(column: $table.addGst, builder: (column) => column);
+
+  GeneratedColumn<int> get gstPercent => $composableBuilder(
+    column: $table.gstPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<RechargePlanType, String> get planType =>
+      $composableBuilder(column: $table.planType, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ValidityKind, String> get validityKind =>
+      $composableBuilder(
+        column: $table.validityKind,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get validityValue => $composableBuilder(
+    column: $table.validityValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<BillingCycle, String> get billingCycle =>
+      $composableBuilder(
+        column: $table.billingCycle,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<String> get dataAllowance => $composableBuilder(
+    column: $table.dataAllowance,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get callingBenefits => $composableBuilder(
+    column: $table.callingBenefits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get smsBenefits => $composableBuilder(
+    column: $table.smsBenefits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$ProvidersTableAnnotationComposer get providerId {
+    final $$ProvidersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.providerId,
+      referencedTable: $db.providers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProvidersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.providers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlanPresetsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanPresetsTable,
+          PlanPreset,
+          $$PlanPresetsTableFilterComposer,
+          $$PlanPresetsTableOrderingComposer,
+          $$PlanPresetsTableAnnotationComposer,
+          $$PlanPresetsTableCreateCompanionBuilder,
+          $$PlanPresetsTableUpdateCompanionBuilder,
+          (PlanPreset, $$PlanPresetsTableReferences),
+          PlanPreset,
+          PrefetchHooks Function({bool providerId})
+        > {
+  $$PlanPresetsTableTableManager(_$AppDatabase db, $PlanPresetsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanPresetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanPresetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanPresetsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<ServiceModel> serviceModel = const Value.absent(),
+                Value<String?> providerId = const Value.absent(),
+                Value<int> basePrice = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<bool> addGst = const Value.absent(),
+                Value<int> gstPercent = const Value.absent(),
+                Value<RechargePlanType> planType = const Value.absent(),
+                Value<ValidityKind> validityKind = const Value.absent(),
+                Value<int?> validityValue = const Value.absent(),
+                Value<BillingCycle> billingCycle = const Value.absent(),
+                Value<String?> dataAllowance = const Value.absent(),
+                Value<String?> callingBenefits = const Value.absent(),
+                Value<String?> smsBenefits = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanPresetsCompanion(
+                id: id,
+                name: name,
+                serviceModel: serviceModel,
+                providerId: providerId,
+                basePrice: basePrice,
+                currency: currency,
+                addGst: addGst,
+                gstPercent: gstPercent,
+                planType: planType,
+                validityKind: validityKind,
+                validityValue: validityValue,
+                billingCycle: billingCycle,
+                dataAllowance: dataAllowance,
+                callingBenefits: callingBenefits,
+                smsBenefits: smsBenefits,
+                description: description,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required ServiceModel serviceModel,
+                Value<String?> providerId = const Value.absent(),
+                required int basePrice,
+                Value<String> currency = const Value.absent(),
+                Value<bool> addGst = const Value.absent(),
+                Value<int> gstPercent = const Value.absent(),
+                Value<RechargePlanType> planType = const Value.absent(),
+                Value<ValidityKind> validityKind = const Value.absent(),
+                Value<int?> validityValue = const Value.absent(),
+                Value<BillingCycle> billingCycle = const Value.absent(),
+                Value<String?> dataAllowance = const Value.absent(),
+                Value<String?> callingBenefits = const Value.absent(),
+                Value<String?> smsBenefits = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PlanPresetsCompanion.insert(
+                id: id,
+                name: name,
+                serviceModel: serviceModel,
+                providerId: providerId,
+                basePrice: basePrice,
+                currency: currency,
+                addGst: addGst,
+                gstPercent: gstPercent,
+                planType: planType,
+                validityKind: validityKind,
+                validityValue: validityValue,
+                billingCycle: billingCycle,
+                dataAllowance: dataAllowance,
+                callingBenefits: callingBenefits,
+                smsBenefits: smsBenefits,
+                description: description,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlanPresetsTable, PlanPreset>(table),
+                  $$PlanPresetsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({providerId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (providerId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.providerId,
+                        referencedTable: $$PlanPresetsTableReferences
+                            ._providerIdTable(db),
+                        referencedColumn: $$PlanPresetsTableReferences
+                            ._providerIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlanPresetsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanPresetsTable,
+      PlanPreset,
+      $$PlanPresetsTableFilterComposer,
+      $$PlanPresetsTableOrderingComposer,
+      $$PlanPresetsTableAnnotationComposer,
+      $$PlanPresetsTableCreateCompanionBuilder,
+      $$PlanPresetsTableUpdateCompanionBuilder,
+      (PlanPreset, $$PlanPresetsTableReferences),
+      PlanPreset,
+      PrefetchHooks Function({bool providerId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -20864,4 +22629,6 @@ class $AppDatabaseManager {
       $$AttachmentsTableTableManager(_db, _db.attachments);
   $$SmsImportsTableTableManager get smsImports =>
       $$SmsImportsTableTableManager(_db, _db.smsImports);
+  $$PlanPresetsTableTableManager get planPresets =>
+      $$PlanPresetsTableTableManager(_db, _db.planPresets);
 }

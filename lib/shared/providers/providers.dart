@@ -10,6 +10,7 @@ import '../../core/notifications/notification_service.dart';
 import '../../core/notifications/reminder_sync.dart';
 import '../../core/services/share_intent_service.dart';
 import '../../core/utilities/local_date.dart';
+import '../../features/plans/data/plan_preset_repository.dart';
 import '../../features/devices/domain/slot_availability.dart';
 import '../../features/activity/data/timeline_repository.dart';
 import '../../features/attachments/data/attachment_repository.dart';
@@ -96,6 +97,15 @@ final reminderRepositoryProvider = Provider(
 final timelineRepositoryProvider = Provider(
   (ref) => TimelineRepository(ref.watch(databaseProvider)),
 );
+final planPresetRepositoryProvider = Provider(
+  (ref) => PlanPresetRepository(ref.watch(databaseProvider)),
+);
+
+/// Saved plans, alphabetical.
+final planPresetsProvider = StreamProvider<List<PlanPreset>>(
+  (ref) => ref.watch(planPresetRepositoryProvider).watchAll(),
+);
+
 final smsImportRepositoryProvider = Provider(
   (ref) => SmsImportRepository(ref.watch(databaseProvider)),
 );
